@@ -92,6 +92,7 @@ Contract rules (these do not bend):
 | **`TA-lab`** | Exercises, spikes, per-mentee scratch | Sprint work starts here |
 | **`TA-resources`** / **`TA-memory`** | Educational resources / project memory | Content repos |
 | **`TA-app`** | Chat frontend (app) | Placeholder repo; its stack is decided via ADR when frontend work starts |
+| **`TA-site`** | Public static landing page | Project front door; deployed independently and separate from the `TA-app` chat UI |
 
 **Coupling rule:** `TA-agents` consumes `TA-taxonomies` as a **versioned Python
 library**, not over the network. The suite contract is the boundary. Promotion

@@ -54,6 +54,7 @@ TA-workspace/                 ← this meta-repo
 ├── TA-agents/                ← subrepo: assistant runtime + skills (Python)
 ├── TA-taxonomies/            ← subrepo: taxonomy suites + ingestion (Python)
 ├── TA-app/                   ← subrepo: chat frontend (stack TBD)
+├── TA-site/                  ← subrepo: public static landing page
 ├── TA-resources/             ← subrepo: shared educational resources
 ├── TA-memory/                ← subrepo: project memory (proposal, decisions, log)
 └── TA-lab/                   ← subrepo: practice & experiments sandbox
@@ -70,6 +71,7 @@ TA-workspace/                 ← this meta-repo
 | [`TA-memory`](../TA-memory)                      | Project memory: proposal, ADRs, notes      |
 | [`TA-lab`](../TA-lab)                            | Practice & experiments sandbox (exercises) |
 | [`TA-app`](../TA-app)                            | Chat frontend (placeholder; stack TBD)     |
+| [`TA-site`](../TA-site)                          | Public static landing page                 |
 
 ## Setup
 
@@ -95,14 +97,16 @@ ignored by the meta-repo's git, so each one keeps its own history.
 
 ### What `bin/setup-workspace.sh` does
 
-For transparency, the script (≈70 lines, no magic) does exactly this:
+For transparency, the script (≈120 lines, no magic) does exactly this:
 
-1. **Clones the subrepos** `TA-agents`, `TA-resources`, `TA-memory`, and `TA-lab`
-   into this folder. Already cloned? It skips them (set `UPDATE=1` to also
-   `git pull --ff-only`).
-2. **Prepares the Python env** for `TA-agents` if `pyproject.toml` is present —
+1. **Clones the subrepos** `TA-agents`, `TA-taxonomies`, `TA-app`, `TA-site`,
+   `TA-resources`, `TA-memory`, and `TA-lab` into this folder. Already cloned?
+   It skips them (set `UPDATE=1` to also `git pull --ff-only`).
+2. **Links the shared project skills** into the workspace and each subrepo,
+   including any repo-local skills.
+3. **Prepares the Python env** for `TA-agents` if `pyproject.toml` is present —
    uses `uv` if available, otherwise `python3 -m venv` + `pip install -e ".[dev]"`.
-3. **Reminds you to set your git identity** if `user.email` is unset, so DCO
+4. **Reminds you to set your git identity** if `user.email` is unset, so DCO
    sign-off (`git commit -s`) works.
 
 It is idempotent (safe to re-run) and never touches secrets or the `Mentees/`

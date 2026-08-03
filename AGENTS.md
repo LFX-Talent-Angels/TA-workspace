@@ -46,6 +46,7 @@ you change a rule, change it in both files.
 - `TA-lab` — practice & experiments sandbox (exercises, per-mentee scratch).
 - `TA-app` — chat frontend. Placeholder; stack decided via ADR when frontend
   work starts.
+- `TA-site` — public static landing page; separate from the `TA-app` chat UI.
 
 ## Project skills
 
