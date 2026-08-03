@@ -58,6 +58,7 @@ Before making changes, read local instructions in this order:
 | `TA-memory`      | `TA-memory`      | Project memory: proposal, decisions, notes, log     | CC-BY-4.0    |
 | `TA-lab`         | `TA-lab`         | Practice & experiments sandbox (exercises, spikes)  | Apache-2.0   |
 | `TA-app`         | `TA-app`         | Chat frontend (placeholder; stack TBD via ADR)      | Apache-2.0   |
+| `TA-site`        | `TA-site`        | Public static landing page                          | Apache-2.0   |
 
 The original project proposal lives in `TA-memory/proposals/original-proposal.md`.
 
