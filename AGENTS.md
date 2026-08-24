@@ -142,6 +142,9 @@ other agent should **read the relevant `SKILL.md` and follow it as workflow
 intent** — there is no special runtime, just the steps.
 `bin/setup-workspace.sh` links them into each repo's `.claude/skills/`.
 
+Start with `/ta-setup` on a fresh clone: it brings up Neo4j, loads a graph and
+proves the assistant answers, which is where most first days are lost.
+
 Add your own skill by following `skills/ta-skill/`.
 
 ## Agent-agnostic behavior

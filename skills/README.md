@@ -23,6 +23,7 @@ them consistently.
 
 | Skill        | What it does                                                        |
 | ------------ | ------------------------------------------------------------------- |
+| `ta-setup`   | Fresh clone → Neo4j, a loaded graph, and a first answered query      |
 | `ta-ship`    | Ship a change the open-source way: test → CHANGELOG → DCO commit → PR |
 | `ta-define`  | Socratic definition of a feature/agent (problem, users, criteria)    |
 | `ta-skill`   | Guide + template to author your own skill                            |
