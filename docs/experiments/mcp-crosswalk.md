@@ -28,12 +28,45 @@ The MCP server itself is already on `dev` in `TA-agents`.
 
 ## Before you start
 
-**Docker with at least 4 GB.** One container holds all four suites. Do not run
-one container per suite: five Neo4j instances on an 8 GB Docker will be killed
-for memory, and there is no reason to, because each loader deletes only its own
-label and they coexist.
+### What you need installed
 
-**Python 3.11 or newer**, and about 250 MB of disk for the source data.
+| | why |
+|---|---|
+| **Docker**, 4 GB or more | runs one Neo4j container |
+| **Python 3.11+** | the loaders and the MCP server |
+| **An MCP client** | Claude Code or Codex, to ask the graph questions |
+| **A browser** | ESCO's download is a web form, see step 3 |
+
+No Neo4j plugins. Neo4j 5 has native full-text and vector indexes, and the
+loaders use nothing beyond them. No API keys either: none of the four
+taxonomies charges or authenticates. Your own model key is only for the client.
+
+**One container, not four.** Each loader deletes its own label and nothing
+else, so the four suites coexist in one graph. Running one Neo4j per suite is
+how an 8 GB Docker gets processes killed for memory, and it buys nothing.
+
+### What lands on your disk
+
+| | download | unpacked |
+|---|---|---|
+| ESCO, English xlsx | ~45 MB | ~45 MB |
+| O*NET 30.3 | 13 MB zip | **110 MB** |
+| BLS | | 68 MB |
+| SFIA | | 8.3 MB |
+| ESCO-to-O*NET crosswalk | 212 KB xlsx | 212 KB |
+| **source data total** | | **~230 MB** |
+| the loaded graph | | 141 MB |
+| Neo4j transaction logs | | **771 MB** |
+
+The logs are the number that fills a disk, and they are not data. Leave
+**4 to 8 GB free** so a load has room, and cap log retention if you keep the
+container around.
+
+### How long
+
+Most of it is downloading. The loads themselves are fast: ESCO about 22
+seconds, the others in the same range. The part that takes real time is
+finding the right file on the ESCO portal.
 
 ## Step 1: the container
 
@@ -201,10 +234,9 @@ teach navigation, and a client without that file behaves noticeably worse.
 
 ## Known limits
 
-**The MCP exposes ESCO only.** `TA-agents` has a suite adapter for ESCO and none
-for the other three. They are in the graph and reachable by Cypher, not through
-the tools. Writing the three adapters is mechanical, since all four already
-implement the same contract.
+**Crossing between suites needs Cypher.** All four suites answer through the
+tools now, but one at a time: `CORRESPONDS_TO` and the ESCO-to-O*NET join are
+not exposed as tools. The runbook's own queries show the shape.
 
 **`enumerate_paths` is slow.** One occupation-to-occupation call considered
 81,317 routes and took 27 seconds. Usable for experiments, not for a chat turn.

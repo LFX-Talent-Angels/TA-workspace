@@ -267,9 +267,9 @@ the data is there and the wiring is not: TA-agents calls `enumerate_paths` and
 `score_paths` in zero files, and the `pathfind` and `evaluate` skills are five
 and six line skeletons.
 
-**The MCP server sees one suite.** TA-agents has a suite adapter for ESCO only.
-The other three are reachable by direct query but not through the tool
-interface.
+**The MCP serves one suite per call.** All four are reachable through the
+tools, but crossing between them is not: the crosswalk edge and the SOC code
+join still need a direct query.
 
 **Silence is the dangerous failure.** When we asked the graph a transition
 question, it returned skills with no warning that it has no path data. The
