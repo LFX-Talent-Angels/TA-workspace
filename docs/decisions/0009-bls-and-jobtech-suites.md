@@ -50,7 +50,21 @@ JobTech's labels are Swedish, while our users and our embedding model are Englis
 - **Why not translate labels with a model:** that would put model text next to taxonomy data.
 - **Not done now:** a multilingual embedding model (it would also fix Spanish) stays future work.
 
-**6. New suites are opt-in for batch tagging.**
+**6. Search on the new suites (measured on the embedded graphs, 2026-11-04).**
+- **Meaning-search cut-off:** BLS keeps the shared 0.74. JobTech requires 0.88, because the English model
+  scores Swedish labels poorly: gibberish reached 0.756.
+- **Compound words:** JobTech matches compound-word parts (opt-in `compound_min_len`). No other suite does.
+- **Aliases:** an alias that differs only in case is a casefold match (0.85).
+- **Codes:** a code is found whatever kind is asked, including with "SSYK"/"SOC" in front.
+
+**7. Job-to-job moves.**
+- **JobTech substitutability** reads "a person in A can do B's job to that degree". This is inferred from the data:
+  a basic nurse substitutes a geriatric nurse at 75% and a children's nurse at 25%.
+- **In chat:** "what can A move to?" lists A's outgoing moves with the percentage. O*NET lists its related
+  occupations. ESCO, BLS and SFIA say they publish none.
+- **Scope:** this is one step, not Pathfinder.
+
+**8. New suites are opt-in for batch tagging.**
 - Each attached suite costs one more model call per row. So SFIA, BLS and JobTech are tagged only when `--suites` or `TA_TAG_SUITES` asks for them.
 
 ## Consequences
@@ -65,6 +79,5 @@ JobTech's labels are Swedish, while our users and our embedding model are Englis
 
 ## Follow-ups
 
-- Check the direction of JobTech's substitutability (who can move where) before routes are phrased as advice.
-- Embed BLS and JobTech labels; decide where embedding runs.
+- Confirm the substitutability reading (decision 7) with Arbetsförmedlingen if routes are phrased as advice.
 - Choose a multilingual embedding model (Spanish and Swedish).
