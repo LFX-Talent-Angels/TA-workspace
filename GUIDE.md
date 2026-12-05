@@ -61,11 +61,46 @@ Deleting can't be undone. Files you downloaded stay where you saved them.
 The terminal tool (`talent-angels`) keeps its own memory, separate from web profiles. Clear that one
 with `/reset-all` inside the terminal tool.
 
+## Stuck? Reset everything
+
+Use this when it won't start, won't stop, or `npm run dev` is still running somewhere.
+
+**1. In the terminal where you started it**, try these in order:
+
+- Press **Ctrl+C**. Wait a few seconds, press it once more.
+- If you pressed **Ctrl+Z** (the terminal says `suspended`), type `fg`, press Enter, then **Ctrl+C**.
+
+**2. Still stuck, or you closed that terminal?** Paste this into any terminal:
+
+```bash
+pkill -9 -f start-web.sh
+pkill -9 -f 'uvicorn talent_angels'
+pkill -9 -f 'TA-app/node_modules/.bin/vite'
+pkill -9 -f 'npm run dev'    # this also stops "npm run dev" in your other projects
+```
+
+Silence is normal. It doesn't delete any chats or files.
+
+**3. Check that it is clear.** This should print nothing:
+
+```bash
+lsof -nP -iTCP:5173 -iTCP:8000 -sTCP:LISTEN
+```
+
+If it still prints a line, the second column is the process number. Run `kill -9 <that number>`.
+
+**4. Start again** with the command under [Start](#start).
+
 ## If something goes wrong
 
 | You see | Do this |
 |---|---|
-| `Port … is already in use` | Run the `kill` line it prints, then start again |
+| `Port … is already in use` | Do **Stuck? Reset everything** above |
+| `Found another Vite dev process` | You ran `npm run dev` by hand while an old one was left over. Do the reset above, then use the start script |
+| Ctrl+C does nothing | Do steps 2 to 4 of the reset above |
+| The page is blank or looks old | Reload with **⌘⇧R** |
+| The graph stays unavailable | `docker restart ta-neo4j`, wait a minute, reload. To see why: `docker logs --tail 30 ta-neo4j` |
+| "A tagging job is running" | Only one runs at a time. Wait for it, or reset and start again |
 | `Could not start Neo4j. Is Docker running?` | Open Docker, wait a moment, start again |
 | `The engine stopped` | Read the lines above it; a missing setting in `TA-agents/.env` is the usual cause |
 | A **Sample data** label at the top | Click it and switch **Use sample data** off |
