@@ -42,7 +42,10 @@ Each profile has its own chats, memory and uploads. There is no password.
 | `what comes before use object-oriented programming` | The earlier steps |
 | `path from web developer to software developer` | Gap, routes and learning order |
 | `connect these: SQL, Python, statistics` | How a list connects (three items or more) |
-| Paperclip, then an `.xlsx`, `.csv`, `.json` or `.txt` file | Tagging, an editable table, downloads |
+| Paperclip, then a `.txt` or one-column `.csv` list (up to 100 lines) | A choice: **Map how these connect** or **Tag against taxonomies** |
+| Paperclip, then an `.xlsx` table | Tagging, an editable table, downloads (no mapping choice yet) |
+
+Known limit: a `.csv` with several columns or a `.json` list may fail with "no reader for input…".
 
 A sample file to upload: `docs/plans/samples/sample-curriculum.xlsx`.
 
