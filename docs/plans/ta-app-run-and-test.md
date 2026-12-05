@@ -130,10 +130,37 @@ Use the real backend (B) unless the step says sample data works too (A).
 | 26 | Save decisions | The bar clears and the rows show "Accepted by you", "Changed by you" or "Gap (you)". Downloads say "Updating…" for about a second. |
 | 27 | Export (on the tagging tab) | Five downloads: Your file, unchanged; Your file + tag columns; Review workbook; Gaps CSV; Table as CSV. Notes appear when the workbook had charts or images. |
 | 28 | Open "Your file + tag columns" in Excel or Numbers | Your sheet unchanged, with the blank row kept, plus ESCO Tag / Tag id / Status and O*NET Tag / Tag id / Status columns on the right. Your edits read "Changed by you", "Accepted by you" or "Gap (you)". |
-| 29 | Paperclip → a `.txt` file with one item per line | Two choices: "Map how these connect" opens a market list; "Tag against taxonomies" starts tagging. |
+| 29 | Paperclip → a `.txt` file with one item per line | A chip "list · N items" in the composer; nothing runs. Click "Map how these connect" or type `map these`. |
 | 30 | Toggle light and dark (top right), hide and show the sidebar (top left); set the system to reduce motion | Dark mode is a night chart (deep blue paper, pale ink). With reduce motion there is no fly-out, no turning and no fades. |
 
-Steps 1–18, 20 and 23–30 also work in sample-data mode (A), with recorded answers. Step 21 there shows the sample settings.
+| 31 | New chat → "Try this: attach a sample list of needs" → "Check our assumptions" | A chip "list · 12 items · with your assumptions". The Market list tab opens at "Your assumptions checked": confirmed, indirect and "Not in the graph" rows. Above it, "Unexpected connections"; below, Gaps, Possible groupings, Graph. |
+| 32 | Export → Excel (on that tab) | "Preparing…", then a workbook with Items, Links, Connectors, Routes, Orphans, Clusters, Guesses and Gaps sheets. |
+| 33 | `hi`, then `what can you do?`, then `skills` | Instant replies labelled "From Talent Angels"; `skills` asks one question with quick-reply buttons. |
+| 34 | `/successors marketing principles`, then untick "Show Talent Angels rule" | Only links stated by the taxonomy stay (key: "Stated by ESCO"). |
+| 35 | Stop the graph (`docker stop ta-neo4j`), reload | One banner: the graph is not reachable, with `docker restart ta-neo4j` and Try again. |
+
+## How a message is understood
+
+The engine picks one of four levels before running anything:
+
+| Level | Example | What runs |
+|---|---|---|
+| 0 instant | `hi`, `what can you do?`, `design a syllabus` | A fixed answer or refusal; no model |
+| 1 lookup | `chef`, `/map`, `what connects SQL and Python?` | One capability |
+| 2 multi-step | `I know SQL and want to move into data science` | A short plan; it asks which job you mean |
+| 3 big job | tagging, a large list | Says what will run and asks first |
+
+`TA_UNDERSTAND=0` turns this front door off and returns to the old routing.
+
+## The question set (`tests/evals`)
+
+`uv run python scripts/chat_eval.py --live --out tests/evals/<name>.json` (in `TA-agents`) asks 40
+questions through `POST /v1/chat` with your model. Each line records level, model calls, rejected
+calls, time and pass/fail. `release.json` (this release): **39/40**, 0 rejected calls. The one
+miss is a Spanish question that takes 5 model calls (limit 3). It does not check which capability
+ran.
+
+Steps 1–18, 20 and 23–35 also work in sample-data mode (A), with recorded answers. Step 21 there shows the sample settings.
 
 ## Automated checks
 
@@ -159,9 +186,11 @@ with a scratch `TA_TAG_ROOT` if you don't want test uploads next to your own.
 
 - Tag rows show their tags when the tagging job ends, not row by row during the run (the sample takes about 55 s with the model).
 - The first market list after the API starts can take about a minute.
-- A question like "what skills connect SQL and Python?" is not understood. Say "connect these: SQL, Python, statistics" (three items or more).
+- A learning path needs a current *job*. "I know SQL and want to move into data science" records SQL and asks which target job you mean.
+- Excel export of a market list runs the list again (about as long as the first run).
 - "Your file + tag columns" is written with openpyxl. Charts, images, shapes, pivot tables, slicers and threaded comments are not copied exactly; the app warns about this before download. "Your file, unchanged" is always there.
 - Tagging without the model is search-only, so many rows are "Needs review". With `TA_JOBS_ALLOW_MODEL=1` and a model, the run and "Search again" use the model.
 - Exported SVGs use the app's fonts by name. On a machine without Source Serif 4 they fall back to another serif.
 - Minimum width is 720 px. Phones are not supported yet. Below 1000 px the chat is a sheet over the canvas; close it to see the graph.
-- Some chat replies are the terminal's own wording, with raw node ids ("rerun with an id: … = onet:occupation:15-1251.00"). The canvas shows names.
+- Some chat replies still read like the terminal. The canvas shows names.
+- The first page load is about 605 kB of JavaScript (the plan's budget was 450 kB, not done).
