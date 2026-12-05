@@ -455,3 +455,10 @@ Not tested: "Search again" and model-backed tagging (the test server did not all
 tagged copy in Excel or Numbers (checked with openpyxl only); Safari, Firefox, a screen reader, a real GPU;
 the profiles test ran before the last polish commit. The 15 model-turn budget for live tests was
 exceeded (about 25 across all runs; each full live run uses 3).
+
+## Final pass (2026-12-05, later)
+
+Real model, model jobs allowed: live suite 4/4, profiles 1/1, "Search again", Stop and the Settings
+model test checked. Fixed: node ids and a folder command in web replies, the map subtitle, crowded
+side panels (TA-app `59254bf`; TA-agents `7a93652`, `f9a5ebe`). Offline: pytest 2001, vitest 109,
+Playwright 55 passed / 6 skipped.
