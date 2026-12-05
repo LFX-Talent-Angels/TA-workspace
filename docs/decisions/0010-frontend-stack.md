@@ -79,6 +79,19 @@ the user clicks a node. Cytoscape.js supports that directly:
 It is used through a thin React wrapper (a `ref`, or `react-cytoscapejs`). The
 view shows a bounded neighbourhood only and never loads the whole taxonomy.
 
+> **Amendment (2026-12-05): maps and market lists in 3D.** After review, the user found the
+> Cytoscape map read like a textbook diagram and asked for a living graph. Maps and market lists
+> use `3d-force-graph` (three.js), lazy-loaded so only these views pay its cost (~200–250 KB
+> gzip). The original objection, that a force layout moves every node on expansion, is handled
+> by pinning. Nodes already on screen get fixed coordinates (`fx/fy/fz`) before new nodes are
+> merged, new nodes start at the expanded node, and they are pinned when the layout cools. Only
+> the user's `Tidy` action lays everything out again. A radial force per ring keeps the layout
+> meaningful: each ring is one step from the start. Paths and "What comes next" stay directed
+> flows, drawn as plain SVG, so Cytoscape is removed. 3D has a full keyboard and screen-reader
+> alternative (a node list linked to the scene), and it honours `prefers-reduced-motion`.
+> react-force-graph (the React wrapper) is still not used. The vanilla package behind a ref keeps
+> the scene outside React re-renders.
+
 **3. API types come from two sources.**
 - `openapi-typescript` on `/openapi.json` for `query`, `locate`, `connect`,
   `sessions` and `health`.
