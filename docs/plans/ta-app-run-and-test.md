@@ -148,7 +148,7 @@ The engine picks one of four levels before running anything:
 | 0 instant | `hi`, `what can you do?`, `design a syllabus` | A fixed answer or refusal; no model |
 | 1 lookup | `chef`, `/map`, `what connects SQL and Python?` | One capability |
 | 2 multi-step | `I know SQL and want to move into data science` | A short plan; it asks which job you mean |
-| 3 big job | tagging, a large list | Says what will run and asks first |
+| 3 big job | tagging with the model, a typed list over 20 items | Says what will run and asks you to reply yes |
 
 `TA_UNDERSTAND=0` turns this front door off and returns to the old routing.
 
