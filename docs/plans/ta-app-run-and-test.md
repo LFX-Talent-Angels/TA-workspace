@@ -1,5 +1,7 @@
 # Run and test the Talent Angels web app yourself
 
+Short guide: [`GUIDE.md`](../../GUIDE.md).
+
 ## The easy way: one command
 
 ```bash
