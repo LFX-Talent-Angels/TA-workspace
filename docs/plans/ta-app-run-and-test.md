@@ -34,13 +34,16 @@ Your model and Neo4j settings come from `TA-agents/.env` (already set up; it is 
 
 ```bash
 cd ~/Developer/github.com/AmanSarraf/TA-workspace/TA-agents
-TA_JOBS_ENABLED=1 TA_SETTINGS_ENABLED=1 \
+TA_JOBS_ENABLED=1 TA_JOBS_ALLOW_MODEL=1 TA_SETTINGS_ENABLED=1 \
 TA_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173 \
 uv run uvicorn talent_angels.api.app:app --port 8000
 ```
 
+`TA_JOBS_ALLOW_MODEL=1` lets tagging use your model. It gives much better tags and costs model calls;
+leave it out to tag by search only.
+
 Check it: `curl -s http://127.0.0.1:8000/v1/health` should show five suites `"reachable": true`,
-`"jobs_enabled": true`.
+`"jobs_enabled": true`, `"jobs_allow_model": true`.
 
 To keep the test away from your real memory, add `TA_AGENTS_HOME=/tmp/ta-try/home TA_TAG_ROOT=/tmp/ta-try/tag`
 in front of `uv run`. That is how this guide was tested.
@@ -70,7 +73,7 @@ Set these before `uv run uvicorn …`:
 Profiles example (run it in place of step 2):
 
 ```bash
-TA_AUTH_MODE=local TA_JOBS_ENABLED=1 TA_SETTINGS_ENABLED=1 \
+TA_AUTH_MODE=local TA_JOBS_ENABLED=1 TA_JOBS_ALLOW_MODEL=1 TA_SETTINGS_ENABLED=1 \
 TA_CORS_ORIGINS=http://localhost:5173 uv run uvicorn talent_angels.api.app:app --port 8000
 ```
 
@@ -78,7 +81,7 @@ TA_CORS_ORIGINS=http://localhost:5173 uv run uvicorn talent_angels.api.app:app -
 
 [`samples/sample-curriculum.xlsx`](samples/sample-curriculum.xlsx) contains made-up learning outcomes:
 8 rows with the columns ID, Module, Description and Hours, and one blank row between rows 3 and 4.
-On the real backend, without the model, tagging it takes about 15 s.
+On the real backend, tagging it takes about 55 s with the model and 15 s without.
 
 ## Test checklist (what you should see)
 
@@ -141,7 +144,9 @@ with a scratch `TA_TAG_ROOT` if you don't want test uploads next to your own.
 
 ## Known limits
 
-- Tag rows show their tags when the tagging job ends, not row by row during the run (the sample takes about 15 s).
+- Tag rows show their tags when the tagging job ends, not row by row during the run (the sample takes about 55 s with the model).
+- The first market list after the API starts can take about a minute.
+- A question like "what skills connect SQL and Python?" is not understood. Say "connect these: SQL, Python, statistics" (three items or more).
 - "Your file + tag columns" is written with openpyxl. Charts, images, shapes, pivot tables, slicers and threaded comments are not copied exactly; the app warns about this before download. "Your file, unchanged" is always there.
 - Tagging without the model is search-only, so many rows are "Needs review". With `TA_JOBS_ALLOW_MODEL=1` and a model, the run and "Search again" use the model.
 - Exported SVGs use the app's fonts by name. On a machine without Source Serif 4 they fall back to another serif.
