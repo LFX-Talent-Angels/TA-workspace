@@ -28,6 +28,8 @@ ta roadmap "data analyst" "data scientist" > /tmp/a.json
 ta roadmap "data analyst" "data scientist" > /tmp/b.json
 cmp /tmp/a.json /tmp/b.json && echo identical     # same input, same result
 ta discover ../docs/plans/samples/market-needs-uca.csv --out /tmp/ta-demo/uca   # ~40 s
+mkdir -p /tmp/ta-demo/tagdir && cp ../docs/plans/samples/sample-curriculum.xlsx /tmp/ta-demo/tagdir/
+ta tag /tmp/ta-demo/tagdir --profile generic --rows 1-3    # ~30 s, writes out/sample-curriculum-tagged.xlsx
 ```
 
 Say: "Every fact comes from the graph. The model only understands the question and writes sentences."
@@ -58,7 +60,7 @@ curl -s localhost:8000/v1/health
 curl -s -X POST localhost:8000/v1/chat -H 'content-type: application/json' -d '{"text":"what comes after marketing principles"}' | head -c 400
 ```
 
-Say: "Same engine through chat, terminal, HTTP and MCP (14 tools for coding agents)."
+Say: "Same engine through chat, terminal, HTTP and MCP (tools for coding agents and Claude Desktop)."
 
 ## Honest limits to say out loud
 
