@@ -3,6 +3,8 @@
 Everything below was run on 2026-12-06 against the real graph and the real model.
 Order: the terminal (what the engine is), then the web app (how a person uses it), then the API.
 
+Last full test: [`ta-regression-report-2026-12-06.md`](ta-regression-report-2026-12-06.md) (37 of 38 browser steps pass, 1 harmless warning).
+
 ## Before you record (5 min)
 
 ```bash

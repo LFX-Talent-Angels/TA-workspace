@@ -138,6 +138,8 @@ Use the real backend (B) unless the step says sample data works too (A).
 | 33 | `hi`, then `what can you do?`, then `skills` | Short replies in 2–3 s, written by the model from a fact sheet and labelled "From Talent Angels" (they are not graph data); `skills` asks one question with quick-reply buttons. |
 | 34 | `/successors marketing principles`, then untick "Show Talent Angels rule" | Only links stated by the taxonomy stay (key: "Stated by ESCO"). |
 | 35 | Stop the graph (`docker stop ta-neo4j`), reload | One banner: the graph is not reachable, with `docker restart ta-neo4j` and Try again. |
+| 36 | `chef` (leave the picker open), then `what comes after marketing principles` | The second question is answered (a What comes next tab). An open picker only takes replies to it, not new explicit questions. |
+| 37 | Start a chat by attaching a file (the sample list, or a spreadsheet to tag) | The rail names the conversation after what you did ("Check our assumptions (market-needs-uca.csv)"). Chats where nothing was said are not listed. |
 
 ## How a message is understood
 
@@ -161,6 +163,23 @@ miss is a Spanish question that takes 5 model calls (limit 3). It does not check
 ran.
 
 Steps 1–18, 20 and 23–35 also work in sample-data mode (A), with recorded answers. Step 21 there shows the sample settings.
+
+## Real-user regression (live, about 16 minutes, about 30 model turns)
+
+`TA-app/scripts/regress-live.mjs` clicks through the whole app like a person, on the real graph and the
+real model, with profiles on: conversation, every canvas, exports, tagging, profiles and memory, error
+states. It writes one screenshot per step and a table to the folder you give it. The last step stops
+and restarts the `ta-neo4j` container.
+
+```bash
+cd ~/Developer/github.com/AmanSarraf/TA-workspace
+mkdir -p /tmp/ta-try/home /tmp/ta-try/tag
+TA_AGENTS_HOME=/tmp/ta-try/home TA_TAG_ROOT=/tmp/ta-try/tag scripts/start-web.sh     # terminal 1
+cd TA-app && node scripts/regress-live.mjs /tmp/ta-regress                             # terminal 2
+cat /tmp/ta-regress/results.md
+```
+
+Results of the last run: [`ta-regression-report-2026-12-06.md`](ta-regression-report-2026-12-06.md).
 
 ## Automated checks
 
@@ -193,4 +212,6 @@ with a scratch `TA_TAG_ROOT` if you don't want test uploads next to your own.
 - Exported SVGs use the app's fonts by name. On a machine without Source Serif 4 they fall back to another serif.
 - Minimum width is 720 px. Phones are not supported yet. Below 1000 px the chat is a sheet over the canvas; close it to see the graph.
 - Some chat replies still read like the terminal. The canvas shows names.
+- Switching profile while a conversation of the other profile is open logs one harmless 404 in the browser console (that conversation is not yours, so it is correctly refused).
+- A conversation with nothing said in it (a stopped first turn, a page opened and left) is not listed in the rail.
 - The first page load is about 605 kB of JavaScript (the plan's budget was 450 kB, not done).

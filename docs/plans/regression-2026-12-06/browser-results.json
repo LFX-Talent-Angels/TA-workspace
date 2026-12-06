@@ -1,0 +1,268 @@
+[
+  {
+    "id": "01-profile",
+    "title": "Open the app, add a profile",
+    "status": "PASS",
+    "secs": "0.4",
+    "note": ""
+  },
+  {
+    "id": "02-landing",
+    "title": "Landing: promise, 4 examples, 5 taxonomies, no sample data",
+    "status": "PASS",
+    "secs": "0.0",
+    "note": ""
+  },
+  {
+    "id": "03-hi",
+    "title": "Chat: \"hi\" answered as conversation, no taxonomy lookup",
+    "status": "PASS",
+    "secs": "4.2",
+    "note": "Copy as Markdown  Hello! Welcome to Talent Angels. I can hel"
+  },
+  {
+    "id": "04-hola",
+    "title": "Chat: Spanish greeting answered in Spanish",
+    "status": "PASS",
+    "secs": "3.3",
+    "note": ""
+  },
+  {
+    "id": "05-help",
+    "title": "Chat: \"what can you do?\" names real commands",
+    "status": "PASS",
+    "secs": "3.5",
+    "note": ""
+  },
+  {
+    "id": "06-refuse",
+    "title": "Refuses to write a syllabus, offers what it can do",
+    "status": "PASS",
+    "secs": "4.1",
+    "note": ""
+  },
+  {
+    "id": "07-offtopic",
+    "title": "Off-topic (\"weather in Paris\") is declined, not mapped",
+    "status": "PASS",
+    "secs": "3.3",
+    "note": ""
+  },
+  {
+    "id": "08-privacy",
+    "title": "Privacy question: no invented claim about data handling",
+    "status": "PASS",
+    "secs": "2.8",
+    "note": ""
+  },
+  {
+    "id": "09-chef",
+    "title": "chef: five taxonomies, picker for BLS, pick one",
+    "status": "PASS",
+    "secs": "15.2",
+    "note": ""
+  },
+  {
+    "id": "09b-open-picker",
+    "title": "A new explicit question while a picker is still open is answered, not swallowed",
+    "status": "PASS",
+    "secs": "4.8",
+    "note": ""
+  },
+  {
+    "id": "10-compare",
+    "title": "compare web developer and software developer",
+    "status": "PASS",
+    "secs": "3.7",
+    "note": ""
+  },
+  {
+    "id": "11-pay",
+    "title": "BLS pay and outlook with numbers",
+    "status": "PASS",
+    "secs": "2.4",
+    "note": ""
+  },
+  {
+    "id": "12-slash",
+    "title": "Typing \"/\" lists the commands",
+    "status": "PASS",
+    "secs": "0.6",
+    "note": ""
+  },
+  {
+    "id": "13-search",
+    "title": "Cmd/Ctrl+K search opens a node card (BLS Software Developers)",
+    "status": "PASS",
+    "secs": "4.1",
+    "note": ""
+  },
+  {
+    "id": "14-map",
+    "title": "/map: 3D map, node details, Expand, Tidy, Scope re-run",
+    "status": "PASS",
+    "secs": "11.2",
+    "note": "after expand: 8 nodes, 8 links from ESCO, 1 step out. Scope"
+  },
+  {
+    "id": "15-route",
+    "title": "map the route from web developer to software developer",
+    "status": "PASS",
+    "secs": "6.3",
+    "note": ""
+  },
+  {
+    "id": "16-path",
+    "title": "Path tab: Learning order, Gap, Routes",
+    "status": "PASS",
+    "secs": "5.4",
+    "note": ""
+  },
+  {
+    "id": "17-next",
+    "title": "What comes next + hide Talent Angels rule",
+    "status": "PASS",
+    "secs": "0.8",
+    "note": ""
+  },
+  {
+    "id": "18-before",
+    "title": "What comes before + depth 3 re-run",
+    "status": "PASS",
+    "secs": "1.4",
+    "note": ""
+  },
+  {
+    "id": "19-market",
+    "title": "Market list: 3 items, options not treated as items",
+    "status": "PASS",
+    "secs": "64.2",
+    "note": ""
+  },
+  {
+    "id": "20-picks",
+    "title": "Market list: unclear item, pick a candidate, re-run keeps pick",
+    "status": "PASS",
+    "secs": "7.3",
+    "note": ""
+  },
+  {
+    "id": "21-canvas",
+    "title": "Canvas: close, reopen, focus, Esc, reload keeps tabs",
+    "status": "PASS",
+    "secs": "0.9",
+    "note": "8 tabs kept"
+  },
+  {
+    "id": "22-newchat",
+    "title": "New chat starts empty; the first chat keeps its own tabs; no \"New conversation\" clutter",
+    "status": "PASS",
+    "secs": "0.6",
+    "note": "2 conversations in rail"
+  },
+  {
+    "id": "23-stop",
+    "title": "Stop a running turn: nothing saved",
+    "status": "PASS",
+    "secs": "5.4",
+    "note": ""
+  },
+  {
+    "id": "24-have-want",
+    "title": "\"I know SQL and want to move into data science\" records SQL, asks which job",
+    "status": "PASS",
+    "secs": "2.2",
+    "note": ""
+  },
+  {
+    "id": "25-spanish",
+    "title": "Spanish question answered in Spanish",
+    "status": "PASS",
+    "secs": "6.6",
+    "note": ""
+  },
+  {
+    "id": "26-exports",
+    "title": "Export menu on every kind of tab; CSV says where each link comes from",
+    "status": "FAIL",
+    "secs": "3.4",
+    "note": "no conversation has a \"Path:\" tab"
+  },
+  {
+    "id": "27-taxonomies",
+    "title": "Taxonomies sheet: five with licences; Propose opens a prefilled GitHub issue",
+    "status": "FAIL",
+    "secs": "1.7",
+    "note": "issue url: https://github.com/login?return_to=https://github.com/LFX-Talent-Angels/TA-taxonomies/issu"
+  },
+  {
+    "id": "28-settings",
+    "title": "Settings: model shown, no key ever shown",
+    "status": "PASS",
+    "secs": "1.4",
+    "note": ""
+  },
+  {
+    "id": "29-memory",
+    "title": "Your memory lists SQL; Forget works",
+    "status": "PASS",
+    "secs": "0.2",
+    "note": ""
+  },
+  {
+    "id": "30-attach-list",
+    "title": "Attach a .txt list: chip shows items, nothing runs; Map starts the market list",
+    "status": "PASS",
+    "secs": "7.1",
+    "note": ""
+  },
+  {
+    "id": "31-tag",
+    "title": "Tag the sample curriculum: decide, save, download tagged copy",
+    "status": "PASS",
+    "secs": "57.0",
+    "note": "sample-curriculum-tagged.xlsx"
+  },
+  {
+    "id": "32-market-sample",
+    "title": "Sample market needs: assumptions checked; Excel export has all sheets",
+    "status": "PASS",
+    "secs": "67.4",
+    "note": ""
+  },
+  {
+    "id": "33-theme",
+    "title": "Dark mode, sidebar toggle, reduced motion",
+    "status": "PASS",
+    "secs": "0.9",
+    "note": ""
+  },
+  {
+    "id": "34-narrow",
+    "title": "Narrow windows (1000 px, 720 px): no horizontal scroll",
+    "status": "PASS",
+    "secs": "1.0",
+    "note": ""
+  },
+  {
+    "id": "35-isolation",
+    "title": "A second profile sees none of the first one's chats or memory",
+    "status": "WARN",
+    "secs": "0.6",
+    "note": "| 404 GET /v1/chat/81d391708316/turns"
+  },
+  {
+    "id": "36-delete-filter",
+    "title": "Back to Reg1: filter and delete a conversation",
+    "status": "PASS",
+    "secs": "1.3",
+    "note": ""
+  },
+  {
+    "id": "37-graph-down",
+    "title": "Graph stopped: one clear banner, then recovery",
+    "status": "PASS",
+    "secs": "7.8",
+    "note": ""
+  }
+]
