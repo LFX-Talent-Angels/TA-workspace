@@ -135,7 +135,7 @@ Use the real backend (B) unless the step says sample data works too (A).
 
 | 31 | New chat → "Try this: attach a sample list of needs" → "Check our assumptions" | A chip "list · 12 items · with your assumptions". The Market list tab opens at "Your assumptions checked": confirmed, indirect and "Not in the graph" rows. Above it, "Unexpected connections"; below, Gaps, Possible groupings, Graph. |
 | 32 | Export → Excel (on that tab) | "Preparing…", then a workbook with Items, Links, Connectors, Routes, Orphans, Clusters, Guesses and Gaps sheets. |
-| 33 | `hi`, then `what can you do?`, then `skills` | Instant replies labelled "From Talent Angels"; `skills` asks one question with quick-reply buttons. |
+| 33 | `hi`, then `what can you do?`, then `skills` | Short replies in 2–3 s, written by the model from a fact sheet and labelled "From Talent Angels" (they are not graph data); `skills` asks one question with quick-reply buttons. |
 | 34 | `/successors marketing principles`, then untick "Show Talent Angels rule" | Only links stated by the taxonomy stay (key: "Stated by ESCO"). |
 | 35 | Stop the graph (`docker stop ta-neo4j`), reload | One banner: the graph is not reachable, with `docker restart ta-neo4j` and Try again. |
 
@@ -145,8 +145,8 @@ The engine picks one of four levels before running anything:
 
 | Level | Example | What runs |
 |---|---|---|
-| 0 instant | `hi`, `what can you do?`, `design a syllabus` | A fixed answer or refusal; no model |
-| 1 lookup | `chef`, `/map`, `what connects SQL and Python?` | One capability |
+| 0 conversation | `hi`, `what can you do?`, `design a syllabus` | The model decides and words a short reply from a fact sheet (it refuses what is out of scope). Fixed patterns answer only if the model fails or none is set up |
+| 1 lookup | `chef`, `/map`, `what connects SQL and Python?` | One capability. Commands and clearly structured requests ("what comes after X", "connect these: …") skip the model's routing call; everything else, even `chef`, is read by the model first |
 | 2 multi-step | `I know SQL and want to move into data science` | A short plan; it asks which job you mean |
 | 3 big job | tagging with the model, a typed list over 20 items | Says what will run and asks you to reply yes |
 

@@ -40,9 +40,9 @@ The discover line reports `4 confirmed, 8 indirect, 1 not in graph` for the samp
 
 | # | Do | Say / point at |
 |---|---|---|
-| 1 | Type `hi`, then `what can you do?` | Instant, labelled "From Talent Angels". No model, no taxonomy lookup. |
+| 1 | Type `hi`, then `what can you do?` | The model reads the message, decides it is conversation, and answers in 2–3 s from a short fact sheet about Talent Angels. Labelled "From Talent Angels" because it is not graph data. No taxonomy lookup. Try `hola` too. |
 | 2 | `chef` | One name, five taxonomies. SFIA says "No match", BLS and JobTech ask which one. It never guesses. |
-| 3 | `what is the pay and outlook for software developers in BLS?` | Wage and outlook with the source. A model-written sentence is marked with a pen. |
+| 3 | `what is the pay and outlook for software developers in BLS?` | Wage and outlook with the source. The line under the answer says which taxonomies the facts came from. |
 | 4 | `/map use object-oriented programming`, pick a node, **Expand from here** | 3D map. Nodes come from the graph only. |
 | 5 | `path from web developer to software developer` | Learning order, Gap, Routes. Solid = stated by ESCO, dashed = Talent Angels rule. (Alfonso's labelling question.) |
 | 6 | `/successors marketing principles`, untick "Show Talent Angels rule" | What comes next. Only stated links remain. |
@@ -67,7 +67,7 @@ Say: "Same engine through chat, terminal, HTTP and MCP (tools for coding agents 
 - Many skills have no order data; ESCO and O*NET are not linked to each other; SFIA has no occupations.
 - It does not design courses. It maps, links, orders and tags; the people decide.
 - A learning path needs a current job: "I know SQL and want to move into data science" saves SQL and asks which job you mean.
-- Spanish questions work, but the fixed "what can you do" text is English. Greetings answer in Spanish and Swedish.
+- Every message that is not a command or a clearly structured request is read by the model first (about 2–3 s). Set `LLM_MODEL_INTENT` to a small fast model to make that quicker.
 - One Spanish question in the 40-question set uses 5 model calls (limit 3); everything else passes (39/40).
 
 ## If something goes wrong
