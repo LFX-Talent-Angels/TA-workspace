@@ -38,6 +38,19 @@ Say: "Every fact comes from the graph. The model only understands the question a
 The discover line reports `4 confirmed, 8 indirect, 1 not in graph` for the sample.
 (Terminal chat is `ta`; older click-by-click notes are in `~/Documents/DEMO-TA/CHEATSHEET.md`.)
 
+## The three agents, one after the other (4 min, the spine of the web demo)
+
+Talent Angels is one assistant with three map-work skills. Show them in this order and name each one out loud.
+
+| Agent | What it does | Do this in the web app | Say |
+|---|---|---|---|
+| **Locator** (resolve) | Finds the exact skill, task or job in each taxonomy, with a confidence. | `chef`, or Cmd/Ctrl+K and search `data analyst`. | "Five taxonomies, one name. Where the name is unclear it asks, and SFIA says it has no chef. It never guesses." |
+| **Connector** (reveal) | Lists what sits directly before or after a place. | `what comes after marketing principles`, then `/map use object-oriented programming` and **Expand from here**. | "Only links the taxonomy states, plus labelled Talent Angels rules you can switch off." |
+| **Pathfinder** (compose) | Traces a route between two places. | Click **Path**: Start `data analyst`, End `data scientist`, Taxonomy **ESCO**, **Find path**. Then repeat with **All taxonomies**. | "ESCO knows both names, so it gives the learning order. O\*NET, BLS and JobTech list several matches for 'data analyst'; click one and you get that taxonomy's path." |
+
+If a taxonomy says "several matches", pick one in that tab. The pick runs the path in that taxonomy only.
+For a clean full result with no choices, use exact titles, for example start `Business Intelligence Analysts`, end `Data Scientists`, Taxonomy **O\*NET**.
+
 ## Part 2: the web app (9 min)
 
 | # | Do | Say / point at |
