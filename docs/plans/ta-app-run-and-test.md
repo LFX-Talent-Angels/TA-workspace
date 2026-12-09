@@ -1,6 +1,19 @@
 # Run and test the Talent Angels web app yourself
 
-Two ways to run it:
+Short guide: [`GUIDE.md`](../../GUIDE.md).
+
+## The easy way: one command
+
+```bash
+~/Developer/github.com/AmanSarraf/TA-workspace/scripts/start-web.sh
+```
+
+It starts Neo4j, the engine (with model tagging on) and the app. Open http://localhost:5173.
+Stop with **Ctrl+C** (not Ctrl+Z, which only pauses it and keeps the port busy). If it says a port
+is in use, run the `kill` line it prints, then start again. You don't need `VITE_TA_MOCK=1`: that is
+sample data, and the header then shows a "Sample data" label.
+
+The rest of this page is the same thing by hand, plus sample mode. Two ways to run it:
 
 - **A. Sample data:** no backend. It is the quickest way to look at every screen. Answers come from recorded real API runs.
 - **B. Real backend:** your Neo4j with the five taxonomies and the TA-agents API. Use this for live answers and the tagging workflow.
@@ -118,7 +131,7 @@ Use the real backend (B) unless the step says sample data works too (A).
 | 27 | Export (on the tagging tab) | Five downloads: Your file, unchanged; Your file + tag columns; Review workbook; Gaps CSV; Table as CSV. Notes appear when the workbook had charts or images. |
 | 28 | Open "Your file + tag columns" in Excel or Numbers | Your sheet unchanged, with the blank row kept, plus ESCO Tag / Tag id / Status and O*NET Tag / Tag id / Status columns on the right. Your edits read "Changed by you", "Accepted by you" or "Gap (you)". |
 | 29 | Paperclip → a `.txt` file with one item per line | Two choices: "Map how these connect" opens a market list; "Tag against taxonomies" starts tagging. |
-| 30 | Toggle the theme (menu); set the system to reduce motion | Dark mode is a night chart (deep blue paper, pale ink). With reduce motion there is no fly-out, no turning and no fades. |
+| 30 | Toggle light and dark (top right), hide and show the sidebar (top left); set the system to reduce motion | Dark mode is a night chart (deep blue paper, pale ink). With reduce motion there is no fly-out, no turning and no fades. |
 
 Steps 1–18, 20 and 23–30 also work in sample-data mode (A), with recorded answers. Step 21 there shows the sample settings.
 
