@@ -72,7 +72,7 @@ For a clean full result with no choices, use exact titles, for example start `Bu
 
 ```bash
 curl -s localhost:8000/v1/health
-curl -s -X POST localhost:8000/v1/chat -H 'content-type: application/json' -d '{"text":"what comes after marketing principles"}' | head -c 400
+curl -s -X POST localhost:8000/v1/chat -H 'content-type: application/json' -H 'X-TA-User: demo' -d '{"text":"what comes after marketing principles"}' | head -c 400
 ```
 
 Say: "Same engine through chat, terminal, HTTP and MCP (tools for coding agents and Claude Desktop)."
