@@ -59,7 +59,7 @@ and get a correct, labelled, fast answer, without reading a guide.
 ### Prompt to paste into the implementing model
 
 > You are implementing Task `<ID>` from
-> `/Users/amansarraf/Developer/github.com/AmanSarraf/TA-workspace/docs/plans/ta-product-readiness-plan.md`.
+> `docs/plans/ta-product-readiness-plan.md`.
 > Read section 1 (rules) and the task. Do only that task. Run every check in section 1, fix
 > failures, commit with sign-off, and report: commit SHA, check results with counts, what you
 > could not do and why. Do not push.

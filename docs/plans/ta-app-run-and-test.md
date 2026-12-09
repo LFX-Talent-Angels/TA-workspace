@@ -13,6 +13,20 @@ Stop with **Ctrl+C** (not Ctrl+Z, which only pauses it and keeps the port busy).
 is in use, run the `kill` line it prints, then start again. You don't need `VITE_TA_MOCK=1`: that is
 sample data, and the header then shows a "Sample data" label.
 
+### Stop it, then run it again
+
+```bash
+# stop: in the terminal where it runs, press Ctrl+C. Then, only if a port is still busy:
+lsof -tiTCP:8000 -sTCP:LISTEN | xargs kill -9 2>/dev/null; lsof -tiTCP:5173 -sTCP:LISTEN | xargs kill -9 2>/dev/null
+
+# run again (picks up every code change; Neo4j keeps running)
+~/Developer/github.com/AmanSarraf/TA-workspace/scripts/start-web.sh
+```
+
+Then reload the browser page. A new engine is needed after any change in `TA-agents`; the app (`TA-app`)
+reloads by itself. For a clean, empty memory, start with
+`TA_AGENTS_HOME=/tmp/ta-fresh scripts/start-web.sh` (a new folder every time you want a fresh one).
+
 The rest of this page is the same thing by hand, plus sample mode. Two ways to run it:
 
 - **A. Sample data:** no backend. It is the quickest way to look at every screen. Answers come from recorded real API runs.
@@ -104,7 +118,7 @@ Use the real backend (B) unless the step says sample data works too (A).
 |---|---|---|
 | 1 | Open the app | Rail on the left, chat in the middle, and the header showing "5 taxonomies" with a green dot. A new chat shows example questions. |
 | 2 | Ask `chef` | Answers per taxonomy. Where a name is ambiguous (BLS, JobTech), a "Which one do you mean?" list appears. Pick one, and the next answer uses it. |
-| 3 | Ask `compare web developer and software developer`, then `what is the pay for software developers?` and `what is the job outlook for software developers?` | The comparison, and the BLS median wage and employment change, each with its source and period. Graph facts show a small node mark and "From BLS"; text written by the model has a pen mark and "Written by the model". |
+| 3 | Ask `compare web developer and software developer`, then `what is the pay for software developers?` and `what is the job outlook for software developers?` | The comparison, and the BLS median wage and employment change, each with its source and period. Each answer shows where its facts came from, for example "From BLS". |
 | 4 | Type `/` in the composer | The command list: /map, /roadmap, /successors, /predecessors, /discover, /tag, help. |
 | 5 | Press ⌘K (Ctrl+K), type `software developer`, press Enter, pick the BLS "Software Developers" | A node card tab: label, kind, taxonomy, wage and outlook, links, and the actions What comes next, What comes before, Ask about this. |
 | 6 | Click the Map chip, or send `/map use object-oriented programming` | A 3D map tab. Nodes fly out to their rings, then the graph turns slowly. Drag turns it and the wheel zooms. The legend lists kinds with counts; click a kind to hide it. |
@@ -112,7 +126,7 @@ Use the real backend (B) unless the step says sample data works too (A).
 | 8 | Expand from here, then Tidy | New nodes come out of C# and nothing already on screen moves. Tidy lays everything out again. |
 | 9 | Scope (on the map) → depth 2, breadth 6 → Re-run | The same tab refills with more nodes. |
 | 10 | `map the route from web developer to software developer` | A route map tab. |
-| 11 | Path chip, or `path from web developer to software developer` | A Path tab with the sub-tabs Learning order, Gap and Routes. The flow reads You are → Step 1 → Step 2 → Step 3 → Goal. Solid lines are stated by the taxonomy; dashed lines follow the Talent Angels rule, explained in the key. Gap lists essential, optional and software skills. |
+| 11 | Path chip (opens the "Find a path" form: Start, End, Taxonomy), or `path from web developer to software developer` | A Path tab with the sub-tabs Learning order, Gap and Routes. The flow reads You are → Step 1 → Step 2 → Step 3 → Goal. Solid lines are stated by the taxonomy; dashed lines follow the Talent Angels rule, explained in the key. Gap lists essential, optional and software skills. |
 | 12 | `what comes next after use object-oriented programming` or `/successors marketing principles` | A "What comes next" flow from left to right. Taxonomies with no order data are named in one plain line. |
 | 13 | `what comes before use object-oriented programming` or `/predecessors align software with system architectures` | A "What comes before" flow. The skill is on the right and the earliest step on the left. Stated links are solid, rule links dashed. O*NET, BLS and JobTech say "no order data"; nothing is made up. |
 | 14 | Scope on a "next" or "before" tab → depth 3 → Re-run | The same tab refills, one step deeper. |
@@ -135,9 +149,16 @@ Use the real backend (B) unless the step says sample data works too (A).
 
 | 31 | New chat → "Try this: attach a sample list of needs" → "Check our assumptions" | A chip "list · 12 items · with your assumptions". The Market list tab opens at "Your assumptions checked": confirmed, indirect and "Not in the graph" rows. Above it, "Unexpected connections"; below, Gaps, Possible groupings, Graph. |
 | 32 | Export → Excel (on that tab) | "Preparing…", then a workbook with Items, Links, Connectors, Routes, Orphans, Clusters, Guesses and Gaps sheets. |
-| 33 | `hi`, then `what can you do?`, then `skills` | Instant replies labelled "From Talent Angels"; `skills` asks one question with quick-reply buttons. |
+| 33 | `hi`, then `what can you do?`, then `skills` | Short replies in 2–3 s, written by the model from a fact sheet and labelled "From Talent Angels" (they are not graph data); `skills` asks one question with quick-reply buttons. |
 | 34 | `/successors marketing principles`, then untick "Show Talent Angels rule" | Only links stated by the taxonomy stay (key: "Stated by ESCO"). |
 | 35 | Stop the graph (`docker stop ta-neo4j`), reload | One banner: the graph is not reachable, with `docker restart ta-neo4j` and Try again. |
+| 36 | `chef` (leave the picker open), then `what comes after marketing principles` | The second question is answered (a What comes next tab). An open picker only takes replies to it, not new explicit questions. |
+| 37 | Start a chat by attaching a file (the sample list, or a spreadsheet to tag) | The rail names the conversation after what you did ("Check our assumptions (market-needs-uca.csv)"). Chats where nothing was said are not listed. |
+
+| 38 | Click **Path**. Start `data analyst`, End `data scientist`, Taxonomy "All taxonomies", Find path | A Path tab. ESCO has the learning order. O\*NET, BLS and JobTech say "Several matches". |
+| 39 | Open the O\*NET tab, pick one of the jobs listed | The path runs in O\*NET only and shows a result (learning order, gap, routes). It does not ask again, unless the other end is unclear too; then pick that one. |
+| 40 | `I am a nurse and want to become a midwife`, then `I work as a web developer and I want to be a software developer` | Both are treated as path questions (a Path tab, or a "Which nurse do you mean?" list first), not as a lookup of only the target job. |
+| 41 | `I know SQL and want to move into data science` | Still a lookup: it notes SQL and asks which "data science" job you mean. |
 
 ## How a message is understood
 
@@ -145,10 +166,10 @@ The engine picks one of four levels before running anything:
 
 | Level | Example | What runs |
 |---|---|---|
-| 0 instant | `hi`, `what can you do?`, `design a syllabus` | A fixed answer or refusal; no model |
-| 1 lookup | `chef`, `/map`, `what connects SQL and Python?` | One capability |
-| 2 multi-step | `I know SQL and want to move into data science` | A short plan; it asks which job you mean |
-| 3 big job | tagging, a large list | Says what will run and asks first |
+| 0 conversation | `hi`, `what can you do?`, `design a syllabus` | The model decides and words a short reply from a fact sheet (it refuses what is out of scope). Fixed patterns answer only if the model fails or none is set up |
+| 1 lookup | `chef`, `/map`, `what connects SQL and Python?` | One capability. Commands and clearly structured requests ("what comes after X", "connect these: …") skip the model's routing call; everything else, even `chef`, is read by the model first |
+| 2 multi-step | `I know SQL and want to move into data science` | A short plan; it asks which job you mean. A current job plus a wanted job (`I am a nurse and want to become a midwife`) is a path question instead |
+| 3 big job | tagging with the model, a typed list over 20 items | Says what will run and asks you to reply yes |
 
 `TA_UNDERSTAND=0` turns this front door off and returns to the old routing.
 
@@ -161,6 +182,23 @@ miss is a Spanish question that takes 5 model calls (limit 3). It does not check
 ran.
 
 Steps 1–18, 20 and 23–35 also work in sample-data mode (A), with recorded answers. Step 21 there shows the sample settings.
+
+## Real-user regression (live, about 16 minutes, about 30 model turns)
+
+`TA-app/scripts/regress-live.mjs` clicks through the whole app like a person, on the real graph and the
+real model, with profiles on: conversation, every canvas, exports, tagging, profiles and memory, error
+states. It writes one screenshot per step and a table to the folder you give it. The last step stops
+and restarts the `ta-neo4j` container.
+
+```bash
+cd ~/Developer/github.com/AmanSarraf/TA-workspace
+mkdir -p /tmp/ta-try/home /tmp/ta-try/tag
+TA_AGENTS_HOME=/tmp/ta-try/home TA_TAG_ROOT=/tmp/ta-try/tag scripts/start-web.sh     # terminal 1
+cd TA-app && node scripts/regress-live.mjs /tmp/ta-regress                             # terminal 2
+cat /tmp/ta-regress/results.md
+```
+
+Results of the last run: [`ta-regression-report-2026-12-06.md`](ta-regression-report-2026-12-06.md).
 
 ## Automated checks
 
@@ -193,4 +231,6 @@ with a scratch `TA_TAG_ROOT` if you don't want test uploads next to your own.
 - Exported SVGs use the app's fonts by name. On a machine without Source Serif 4 they fall back to another serif.
 - Minimum width is 720 px. Phones are not supported yet. Below 1000 px the chat is a sheet over the canvas; close it to see the graph.
 - Some chat replies still read like the terminal. The canvas shows names.
+- Switching profile while a conversation of the other profile is open logs one harmless 404 in the browser console (that conversation is not yours, so it is correctly refused).
+- A conversation with nothing said in it (a stopped first turn, a page opened and left) is not listed in the rail.
 - The first page load is about 605 kB of JavaScript (the plan's budget was 450 kB, not done).
