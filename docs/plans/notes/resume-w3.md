@@ -54,6 +54,6 @@ Order from the plan: **W3 → W5 → W4 → W6 → W7**.
    - If W3.1 left partial uncommitted edits in `TA-agents`, inspect `git -C TA-agents diff` (either finish it or `git -C TA-agents checkout -- .` / `clean` only the W3.1 edits, keeping `node_modules/`/`package*.json` untouched).
 2. Paste this prompt into the same thread or a new session (one task at a time):
 
-> You are implementing Task `W3.1` from `/Users/amansarraf/Developer/github.com/AmanSarraf/TA-workspace/docs/plans/ta-product-readiness-plan.md`.
+> You are implementing Task `W3.1` from `docs/plans/ta-product-readiness-plan.md`.
 > Context checkpoint: Tasks W0.1–W2.4 are already committed on `TA-agents` (`feature/web-chat` at `66be479`) and `TA-app` (`feature/platform-ui` at `6295b8a`). Do not redo W0–W2.
-> Read section 1 (rules) and Task `W3.1` in the plan, plus `/Users/amansarraf/Developer/github.com/AmanSarraf/TA-workspace/docs/plans/notes/resume-w3.md`. Check `git status` first, do only Task `W3.1`, run every check in section 1, fix failures, commit with `git commit -s`, and report: commit SHA, check results with counts, and anything blocked. Do not push.
+> Read section 1 (rules) and Task `W3.1` in the plan, plus `docs/plans/notes/resume-w3.md`. Check `git status` first, do only Task `W3.1`, run every check in section 1, fix failures, commit with `git commit -s`, and report: commit SHA, check results with counts, and anything blocked. Do not push.
