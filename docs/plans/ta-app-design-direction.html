@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Angels design direction</title>
+<style>
+:root {
+  --paper: #EDF2F1; --sheet: #F7FAF9; --ink: #17283A; --ink-2: #55687A; --rule: #C9D6D6;
+  --water: #1D6A73; --water-ink: #F7FAF9; --hover: #E2EAE9; --staged: #FFF6DB;
+  --k-occupation: #1D6A73; --k-skill: #B07A1E; --k-group: #6A7684;
+  --v-accepted: #2F7D4F; --v-review: #A8641A; --v-gap: #A3423A; --v-partial: #3A6EA5;
+  --sans: "Instrument Sans", "Instrument Sans Variable", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  --serif: "Source Serif 4", "Source Serif 4 Variable", "Source Serif Pro", "Iowan Old Style", Charter, Georgia, serif;
+  --pop-shadow: 0 10px 30px -12px rgba(23, 40, 58, .35);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121D27; --sheet: #18252F; --ink: #DCE6EA; --ink-2: #93A6B3; --rule: #2A3A46;
+    --water: #5FB3B5; --water-ink: #0F1A22; --hover: #1F2E39; --staged: #3A3220;
+    --k-occupation: #5FB3B5; --k-skill: #E0B05A; --k-group: #8E9BA8;
+    --v-accepted: #6CC08F; --v-review: #E2A05A; --v-gap: #E0857C; --v-partial: #7FA8D6;
+    --pop-shadow: 0 12px 32px -10px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121D27; --sheet: #18252F; --ink: #DCE6EA; --ink-2: #93A6B3; --rule: #2A3A46;
+  --water: #5FB3B5; --water-ink: #0F1A22; --hover: #1F2E39; --staged: #3A3220;
+  --k-occupation: #5FB3B5; --k-skill: #E0B05A; --k-group: #8E9BA8;
+  --v-accepted: #6CC08F; --v-review: #E2A05A; --v-gap: #E0857C; --v-partial: #7FA8D6;
+  --pop-shadow: 0 12px 32px -10px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; border-radius: 3px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Mockup strip: not part of the app */
+.mock { height: 36px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--ink); color: var(--paper); font-size: 12.5px; }
+.mock p { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mock select { background: transparent; border: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); border-radius: 4px; padding: 1px 4px; color: var(--paper); }
+.mock select option { color: #17283A; }
+
+/* App frame */
+.app { position: relative; height: calc(100% - 36px); display: grid; grid-template-columns: 56px 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.rail, .convo, .canvas { min-height: 0; }
+@media (min-width: 1280px) { .app { grid-template-columns: 208px 380px minmax(0, 1fr); } }
+
+/* Rail */
+.rail { border-right: 1px solid var(--rule); display: flex; flex-direction: column; padding: 12px 8px; gap: 4px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; font-weight: 600; letter-spacing: -.01em; }
+.brand svg { width: 24px; height: 24px; flex: none; }
+.rail-btn { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; color: var(--ink-2); text-align: left; min-width: 0; }
+.rail-btn:hover { background: var(--hover); color: var(--ink); }
+.rail-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-btn[aria-current="true"] { color: var(--ink); box-shadow: inset 2px 0 0 var(--ink); border-radius: 0 6px 6px 0; }
+.rail h2 { font-size: 12px; font-weight: 500; color: var(--ink-2); margin: 16px 8px 4px; }
+.rail .grow { flex: 1; }
+@media (max-width: 1279px) { .rail .lbl, .rail h2, .brand .lbl { display: none; } .rail-btn { justify-content: center; } .rail-btn[aria-current="true"] { box-shadow: inset 2px 0 0 var(--ink); } }
+
+/* Conversation */
+.convo { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--rule); background: var(--paper); }
+.convo-head { height: 48px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--rule); font-weight: 600; gap: 8px; }
+.convo-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.thread { flex: 1; overflow-y: auto; padding: 20px 20px 8px 20px; }
+.ask { margin: 0 0 18px auto; max-width: 85%; width: fit-content; padding: 7px 12px; border-radius: 10px 10px 2px 10px; background: var(--hover); }
+.reply { position: relative; padding-left: 26px; margin-bottom: 24px; }
+.src { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+.src svg { position: absolute; left: 0; width: 16px; height: 16px; }
+.reading { font-family: var(--serif); font-size: 16px; line-height: 1.58; margin: 0 0 10px; max-width: 62ch; }
+.reply .model { border-left: 2px dotted var(--ink-2); padding-left: 10px; margin-left: -12px; }
+.artifact-line { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 6px; margin-left: -6px; border-radius: 8px; text-align: left; width: calc(100% + 6px); }
+.artifact-line:hover { background: var(--hover); }
+.artifact-line canvas { width: 48px; height: 48px; border-radius: 6px; background: var(--sheet); border: 1px solid var(--rule); flex: none; }
+.artifact-line b { display: block; font-weight: 600; }
+.artifact-line small { color: var(--ink-2); font-size: 12.5px; }
+.composer { padding: 8px 16px 16px; }
+.cmds { display: flex; gap: 2px; flex-wrap: wrap; margin: 0 0 6px -6px; }
+.cmds button { padding: 3px 6px; border-radius: 5px; color: var(--ink-2); font-size: 13px; }
+.cmds button:hover { color: var(--ink); background: var(--hover); }
+.box { display: flex; align-items: flex-end; gap: 6px; border: 1px solid var(--rule); background: var(--sheet); border-radius: 10px; padding: 6px; }
+.box textarea { flex: 1; border: 0; background: none; resize: none; padding: 6px; min-height: 40px; outline: none; }
+.icon-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 7px; color: var(--ink-2); flex: none; }
+.icon-btn:hover { background: var(--hover); color: var(--ink); }
+.send { background: var(--water); color: var(--water-ink); }
+.send:hover { background: var(--water); color: var(--water-ink); filter: brightness(1.08); }
+.chat-toggle { display: none; }
+@media (max-width: 999px) {
+  .app { grid-template-columns: 56px minmax(0, 1fr); }
+  .convo { position: absolute; z-index: 30; top: 0; bottom: 0; left: 56px; width: min(380px, calc(100% - 72px)); transform: translateX(calc(-100% - 64px)); visibility: hidden; transition: transform .2s ease-out, visibility .2s; box-shadow: var(--pop-shadow); }
+  .app.chat-open .convo { transform: none; visibility: visible; }
+  .chat-toggle { display: inline-flex; }
+}
+
+/* Canvas */
+.canvas { display: flex; flex-direction: column; min-width: 0; background: var(--sheet); }
+.tabs { height: 48px; display: flex; align-items: stretch; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.tablist { display: flex; gap: 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; flex: 1; padding: 0 6px; }
+.tab { display: block; line-height: 46px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; flex: none; color: var(--ink-2); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 500; }
+.tabs-end { display: flex; align-items: center; gap: 4px; }
+.text-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px; color: var(--ink-2); white-space: nowrap; }
+.text-btn:hover { background: var(--hover); color: var(--ink); }
+.text-btn[aria-pressed="true"], .text-btn[aria-expanded="true"] { color: var(--ink); background: var(--hover); }
+.primary { background: var(--water); color: var(--water-ink); padding: 6px 12px; border-radius: 7px; font-weight: 500; }
+.primary:hover { filter: brightness(1.08); }
+.pane { flex: 1; min-height: 0; position: relative; }
+.pane[hidden] { display: none; }
+
+/* Map stage */
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.stage canvas.g { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stage canvas.g.dragging { cursor: grabbing; }
+.stage canvas.g.over { cursor: pointer; }
+.head { position: absolute; top: 16px; left: 20px; right: 20px; pointer-events: none; display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.head > * { pointer-events: auto; }
+.title { font-family: var(--serif); font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.005em; }
+.meta { margin: 2px 0 0; color: var(--ink-2); font-size: 13px; }
+.focusbar { display: none; align-items: center; gap: 10px; padding: 4px 4px 4px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); font-size: 13px; margin-left: auto; }
+.focusbar.on { display: inline-flex; }
+.seg { display: inline-flex; border-radius: 6px; padding: 2px; background: var(--hover); }
+.seg button { padding: 2px 9px; border-radius: 5px; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--sheet); color: var(--ink); }
+.hint { position: absolute; left: 20px; top: 70px; margin: 0; font-size: 12.5px; color: var(--ink-2); pointer-events: none; transition: opacity .3s; }
+.legend { position: absolute; left: 16px; bottom: 16px; width: 236px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--rule); font-size: 13px; }
+.legend button.kind { display: flex; align-items: center; gap: 8px; width: 100%; padding: 3px 4px; margin: 0 -4px; border-radius: 5px; width: calc(100% + 8px); }
+.legend button.kind:hover { background: var(--hover); }
+.legend button.kind[aria-pressed="false"] { color: var(--ink-2); }
+.legend button.kind[aria-pressed="false"] .dot { opacity: .25; }
+.legend button.kind[aria-pressed="false"] .nm { text-decoration: line-through; }
+.legend .nm { flex: 1; text-align: left; }
+.legend .ct { color: var(--ink-2); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.hollow { background: none !important; border: 2px solid var(--k-group); }
+.legend p { margin: 8px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.4; }
+.tools { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 2px; padding: 3px; border-radius: 9px; border: 1px solid var(--rule); background: var(--paper); }
+.stage.panel-open .tools { right: calc(var(--panel-w) + 16px); }
+.nodes-list { position: absolute; left: 16px; bottom: 16px; top: 92px; width: 260px; display: flex; flex-direction: column; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule); }
+.nodes-list[hidden] { display: none; }
+.nodes-list header { padding: 10px 12px 6px; font-weight: 600; display: flex; align-items: center; }
+.nodes-list header span { flex: 1; }
+.nodes-list ul { list-style: none; margin: 0; padding: 0 6px 8px; overflow-y: auto; flex: 1; outline: none; }
+.nodes-list li.grp { font-size: 12px; color: var(--ink-2); padding: 8px 6px 2px; }
+.nodes-list li[role="option"] { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+.nodes-list li[role="option"]:hover { background: var(--hover); }
+.nodes-list li[aria-selected="true"] { background: var(--hover); box-shadow: inset 2px 0 0 var(--ink); }
+.nodes-list ul:focus-visible li.active { outline: 2px solid var(--water); outline-offset: -2px; }
+
+/* Details panel */
+.details { --panel-w: 320px; position: absolute; top: 0; right: 0; bottom: 0; width: var(--panel-w); background: var(--paper); border-left: 1px solid var(--rule); transform: translateX(100%); transition: transform .2s ease-out; display: flex; flex-direction: column; z-index: 5; }
+.stage { --panel-w: 320px; }
+@media (max-width: 1099px) { .stage, .details { --panel-w: 280px; } }
+.details.open { transform: none; }
+.details .top { display: flex; align-items: center; padding: 12px 12px 0 20px; color: var(--ink-2); font-size: 13px; gap: 8px; }
+.details .top span { flex: 1; }
+.details .body { overflow-y: auto; padding: 4px 20px 20px; }
+.details h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.15; margin: 4px 0 6px; letter-spacing: -.01em; }
+.details .count { color: var(--ink-2); margin: 0 0 14px; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.acts button { padding: 5px 10px; border: 1px solid var(--rule); border-radius: 7px; background: var(--sheet); }
+.acts button:hover { border-color: var(--ink-2); }
+.acts button.primary { background: var(--water); color: var(--water-ink); border-color: var(--water); }
+.rel h4 { font-size: 12.5px; font-weight: 500; color: var(--ink-2); margin: 14px 0 4px; }
+.rel ul { list-style: none; margin: 0; padding: 0; }
+.rel li button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 4px 6px; margin-left: -6px; border-radius: 5px; font-family: var(--serif); font-size: 15px; }
+.rel li button:hover { background: var(--hover); }
+.cite { display: block; margin-top: 18px; font-size: 12.5px; color: var(--ink-2); word-break: break-all; }
+.cite a { color: var(--water); }
+
+/* Flow */
+.flow-wrap { position: absolute; inset: 0; overflow: auto; padding: 24px 28px 28px; }
+.flow { position: relative; display: grid; grid-template-columns: minmax(80px, auto) repeat(3, minmax(110px, 1fr)) minmax(80px, auto); gap: 0 28px; align-items: center; min-width: 600px; margin-right: 4px; margin-top: 22px; }
+.flow svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.col { display: flex; flex-direction: column; gap: 8px; position: relative; }
+.col h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.fnode { font-family: var(--serif); font-size: 15px; line-height: 1.3; padding: 7px 10px; border-radius: 8px; background: var(--paper); border: 1px solid var(--rule); text-align: left; position: relative; }
+.fnode:hover { border-color: var(--ink-2); }
+.fnode.end { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+.more { color: var(--ink-2); font-size: 13px; text-align: left; padding: 2px 10px; }
+.more:hover { color: var(--ink); }
+.key { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; font-size: 13px; color: var(--ink-2); }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Workbench */
+.wb { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.wb-head { padding: 16px 20px 10px; display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.wb-head > div { flex: 1; min-width: 260px; }
+.filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 0 20px 10px; border-bottom: 1px solid var(--rule); }
+.filters .seg button { display: inline-flex; gap: 6px; align-items: center; }
+.filters .seg .ct { color: var(--ink-2); font-size: 12px; }
+.search { display: flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 7px; padding: 3px 8px; background: var(--paper); margin-left: auto; color: var(--ink-2); }
+.search input { border: 0; background: none; outline: none; width: 150px; color: var(--ink); }
+.tbl-wrap { flex: 1; overflow: auto; }
+table.tags { border-collapse: collapse; width: 100%; min-width: 660px; }
+.tags th { position: sticky; top: 0; z-index: 1; background: var(--sheet); text-align: left; font-weight: 500; font-size: 12.5px; color: var(--ink-2); padding: 8px 12px; border-bottom: 1px solid var(--rule); }
+.tags td { padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tags td.rid { color: var(--ink-2); width: 44px; font-size: 13px; padding-top: 11px; }
+.tags td.txt { font-family: var(--serif); font-size: 15px; line-height: 1.4; width: 40%; }
+.tags tr.cur td { background: color-mix(in srgb, var(--hover) 60%, transparent); }
+.cell { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; padding: 4px 6px; margin: -1px -6px; border-radius: 6px; position: relative; }
+.cell:hover { background: var(--hover); }
+.cell .lab { display: block; }
+.cell .st { display: block; font-size: 12px; color: var(--ink-2); }
+.cell.staged { background: var(--staged); box-shadow: inset 2px 0 0 var(--ink); }
+.cell.flash { animation: flash .6s ease-out; }
+@keyframes flash { from { background: var(--staged); } }
+.vm { width: 12px; height: 12px; flex: none; margin-top: 4px; }
+.wb-foot { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--rule); background: var(--paper); }
+.wb-foot[hidden] { display: none; }
+.wb-foot b { flex: 1; font-weight: 500; }
+.editor { position: absolute; z-index: 20; width: 320px; max-width: calc(100% - 24px); max-height: calc(100% - 16px); overflow-y: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--pop-shadow); padding: 12px; }
+.editor[hidden] { display: none; }
+.editor .ctx { font-size: 12.5px; color: var(--ink-2); margin: 0 0 2px; }
+.editor .q { font-family: var(--serif); font-size: 15px; margin: 0 0 10px; }
+.opt { display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; padding: 6px 8px; border-radius: 6px; }
+.opt:hover, .opt:focus-visible { background: var(--hover); }
+.opt small { color: var(--ink-2); font-size: 12px; margin-left: auto; white-space: nowrap; }
+.opt:disabled { color: var(--ink-2); cursor: not-allowed; }
+.opt:disabled:hover { background: none; }
+.editor hr { border: 0; border-top: 1px solid var(--rule); margin: 6px 0; }
+.editor .mytag { display: flex; gap: 6px; align-items: center; border: 1px solid var(--rule); border-radius: 7px; padding: 4px 8px; margin: 4px 0; background: var(--sheet); }
+.editor .mytag input { border: 0; background: none; outline: none; flex: 1; min-width: 0; }
+.editor .why { font-size: 12px; color: var(--ink-2); margin: -2px 8px 4px 28px; }
+
+/* Menus, toast */
+.menu { position: absolute; z-index: 40; width: 340px; max-width: calc(100vw - 24px); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--pop-shadow); padding: 6px; }
+.menu[hidden] { display: none; }
+.menu h5 { margin: 6px 8px 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.menu button { display: block; width: 100%; text-align: left; padding: 7px 8px; border-radius: 6px; }
+.menu button:hover, .menu button:focus-visible { background: var(--hover); }
+.menu button small { display: block; color: var(--ink-2); font-size: 12px; }
+.menu .warn { color: var(--v-review); }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; font-size: 13px; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+:root.rm *, :root.rm *::before, :root.rm *::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20.5 11.5-8.2 8.2a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-zin" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-zout" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4z"/></symbol>
+  <symbol id="i-node" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></symbol>
+</svg>
+
+<div class="mock" role="region" aria-label="About this mockup">
+  <p>Design direction for review. Sample data from TA-app fixtures and hand-written tag rows; nothing here is live.</p>
+  <label>Theme <select id="theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label><input type="checkbox" id="rm"> Reduced motion</label>
+</div>
+
+<div class="app" id="app">
+  <nav class="rail" aria-label="Conversations">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.4"/><ellipse cx="12" cy="12" rx="3.4" ry="9" opacity=".55"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+      <span class="lbl">Talent Angels</span>
+    </div>
+    <button class="rail-btn" title="New chat"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">New chat</span></button>
+    <button class="rail-btn" title="Search taxonomies"><svg class="i"><use href="#i-search"/></svg><span class="lbl">Search</span></button>
+    <h2>Today</h2>
+    <button class="rail-btn" aria-current="true" title="Object-oriented programming"><svg class="i"><use href="#i-chat"/></svg><span class="lbl">Object-oriented programming</span></button>
+    <button class="rail-btn" title="Curriculum tagging"><svg class="i"><use href="#i-chat"/></svg><span class="lbl">Curriculum tagging</span></button>
+    <h2>Earlier</h2>
+    <button class="rail-btn" title="Market needs, Q3"><svg class="i"><use href="#i-chat"/></svg><span class="lbl">Market needs, Q3</span></button>
+    <div class="grow"></div>
+    <button class="rail-btn" title="Your profile"><svg class="i"><use href="#i-user"/></svg><span class="lbl">Your profile</span></button>
+  </nav>
+
+  <section class="convo" aria-label="Conversation">
+    <div class="convo-head"><span>Object-oriented programming</span>
+      <button class="icon-btn chat-toggle" id="chatClose" aria-label="Close chat"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="thread">
+      <div class="ask">/map use object-oriented programming</div>
+      <div class="reply">
+        <div class="src"><svg class="i"><use href="#i-node"/></svg>From ESCO</div>
+        <p class="reading">In ESCO, <em>use object-oriented programming</em> reaches 5 other skills, 1 skill group and 14 occupations within two steps. Java, C++ and C# carry most of the links.</p>
+        <button class="artifact-line" data-open="map"><canvas id="thumb" width="96" height="96" aria-hidden="true"></canvas><span><b>Map: use object-oriented programming</b><small>21 nodes, 50 links</small></span></button>
+      </div>
+      <div class="ask">Which jobs list C# as essential?</div>
+      <div class="reply">
+        <div class="src"><svg class="i"><use href="#i-node"/></svg>From ESCO</div>
+        <p class="reading">Three: numerical tool and process control programmer, computer-aided design operator, and computer science lecturer.</p>
+        <div class="model">
+          <div class="src">Written by the model</div>
+          <p class="reading">If you already know Java, C# is a short step: both appear for the same three occupations, so a comparison of the two is a good next question.</p>
+        </div>
+      </div>
+      <div class="ask">path from web developer to software developer</div>
+      <div class="reply">
+        <div class="src"><svg class="i"><use href="#i-node"/></svg>From ESCO, ordered by a Talent Angels rule</div>
+        <p class="reading">The gap is 30 skills. Here they are in three steps; the order is our rule, not ESCO's.</p>
+        <button class="artifact-line" data-open="path"><canvas id="thumb2" width="96" height="96" aria-hidden="true"></canvas><span><b>Path: web developer to software developer</b><small>3 steps, match confidence 95%</small></span></button>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="cmds" aria-label="Commands"><button>Map</button><button>Path</button><button>What comes next</button><button>Market list</button><button>Tag a file</button></div>
+      <div class="box">
+        <button class="icon-btn" aria-label="Attach a file"><svg class="i"><use href="#i-clip"/></svg></button>
+        <label class="vh" for="msg">Message</label>
+        <textarea id="msg" rows="1" placeholder="Ask, or type / for commands"></textarea>
+        <button class="icon-btn send" aria-label="Send"><svg class="i"><use href="#i-up"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="canvas" aria-label="Canvas">
+    <div class="tabs">
+      <button class="text-btn chat-toggle" id="chatOpen" aria-label="Show chat"><svg class="i"><use href="#i-chat"/></svg>Chat</button>
+      <div class="tablist" role="tablist" aria-label="Results in this conversation">
+        <button class="tab" role="tab" id="t-map" aria-controls="p-map" aria-selected="true">Map: use object-oriented programming</button>
+        <button class="tab" role="tab" id="t-path" aria-controls="p-path" aria-selected="false" tabindex="-1">Path: web developer to software developer</button>
+        <button class="tab" role="tab" id="t-tag" aria-controls="p-tag" aria-selected="false" tabindex="-1">Tagging: curriculum.xlsx</button>
+      </div>
+      <div class="tabs-end">
+        <button class="text-btn" id="exportBtn" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-down"/></svg>Export</button>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <section class="pane" id="p-map" role="tabpanel" aria-labelledby="t-map">
+      <div class="stage" id="stage">
+        <canvas class="g" id="g" aria-hidden="true"></canvas>
+        <div class="head">
+          <div>
+            <h2 class="title">use object-oriented programming</h2>
+            <p class="meta">21 nodes and 50 links from ESCO, two steps out. <button class="text-btn" style="padding:0 2px">Scope</button></p>
+          </div>
+          <div class="focusbar" id="focusbar"><span id="focusText"></span>
+            <span class="seg"><button aria-pressed="true" id="fFocus">Focus</button><button aria-pressed="false" id="fWhole">Whole map</button></span></div>
+        </div>
+        <div class="legend" id="legend" aria-label="Legend"></div>
+        <div class="nodes-list" id="nodesList" hidden>
+          <header><span id="nlTitle">Nodes</span><button class="icon-btn" id="nlClose" aria-label="Close the list"><svg class="i"><use href="#i-x"/></svg></button></header>
+          <ul role="listbox" tabindex="0" aria-labelledby="nlTitle" id="nl"></ul>
+        </div>
+        <div class="tools" role="toolbar" aria-label="Map view">
+          <button class="icon-btn" id="bList" aria-pressed="false" title="Nodes as a list"><svg class="i"><use href="#i-list"/></svg><span class="vh">Nodes as a list</span></button>
+          <button class="icon-btn" id="bSpin" title="Pause turning"><svg class="i"><use href="#i-pause"/></svg><span class="vh">Pause turning</span></button>
+          <button class="icon-btn" id="bIn" title="Zoom in"><svg class="i"><use href="#i-zin"/></svg><span class="vh">Zoom in</span></button>
+          <button class="icon-btn" id="bOut" title="Zoom out"><svg class="i"><use href="#i-zout"/></svg><span class="vh">Zoom out</span></button>
+          <button class="icon-btn" id="bReset" title="Reset view"><svg class="i"><use href="#i-center"/></svg><span class="vh">Reset view</span></button>
+        </div>
+        <p class="hint" id="hint">Drag to turn, scroll to zoom, click a node to focus it.</p>
+        <aside class="details" id="details" aria-label="Node details">
+          <div class="top"><span id="dKind"></span><button class="icon-btn" id="dClose" aria-label="Close details"><svg class="i"><use href="#i-x"/></svg></button></div>
+          <div class="body" id="dBody"></div>
+        </aside>
+        <p class="vh" aria-live="polite" id="live"></p>
+      </div>
+    </section>
+
+    <!-- Path -->
+    <section class="pane" id="p-path" role="tabpanel" aria-labelledby="t-path" hidden>
+      <div class="flow-wrap">
+        <h2 class="title">web developer to software developer</h2>
+        <p class="meta">ESCO, match confidence 95%. 30 skills in the gap; the 8 below are ordered for learning.</p>
+        <div class="flow" id="flow">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <div class="col"><h4>You are</h4><button class="fnode end" data-n="from">web developer</button></div>
+          <div class="col"><h4>Step 1</h4>
+            <button class="fnode" data-s="1">engineering principles</button><button class="fnode" data-s="1">engineering processes</button><button class="fnode" data-s="1">project management</button><button class="more">1 more</button></div>
+          <div class="col"><h4>Step 2</h4>
+            <button class="fnode" data-s="2">define technical requirements</button><button class="fnode" data-s="2">identify customer requirements</button><button class="fnode" data-s="2">manage engineering project</button><button class="more">2 more</button></div>
+          <div class="col"><h4>Step 3</h4>
+            <button class="fnode" data-s="3">develop automated migration methods</button><button class="fnode" data-s="3">interpret technical requirements</button></div>
+          <div class="col"><h4>Goal</h4><button class="fnode end" data-n="to">software developer</button></div>
+        </div>
+        <div class="key">
+          <span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke="currentColor" stroke-width="1.6"/></svg>Order stated by the taxonomy</span>
+          <span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/></svg>Order from our rule (learn-order-v1), not stated by ESCO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tag workbench -->
+    <section class="pane" id="p-tag" role="tabpanel" aria-labelledby="t-tag" hidden>
+      <div class="wb">
+        <div class="wb-head">
+          <div>
+            <h2 class="title">curriculum.xlsx</h2>
+            <p class="meta" id="wbMeta"></p>
+          </div>
+          <button class="text-btn" id="bulk">Accept all shown</button>
+        </div>
+        <div class="filters">
+          <span class="seg" id="vf" role="group" aria-label="Show rows"></span>
+          <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="vh">Search rows</span><input id="q" placeholder="Search rows"></label>
+        </div>
+        <div class="tbl-wrap" id="tblWrap">
+          <table class="tags">
+            <thead><tr><th scope="col">Row</th><th scope="col">Learning outcome (your text)</th><th scope="col">ESCO tag</th><th scope="col">O*NET tag</th></tr></thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+        <div class="wb-foot" id="foot" hidden>
+          <b id="footText"></b>
+          <button class="text-btn" id="undo"><svg class="i"><use href="#i-undo"/></svg>Undo</button>
+          <button class="primary" id="save">Save decisions</button>
+        </div>
+        <div class="editor" id="editor" role="dialog" aria-label="Change tag" hidden></div>
+      </div>
+    </section>
+  </main>
+  <div class="menu" id="menu" role="menu" hidden></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const MAP={nodes:[["use object-oriented programming", "Skill", 0, "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d"], ["object-oriented modelling", "Skill", 1, "http://data.europa.eu/esco/skill/5be3d306-6cf1-4b49-aa1d-01651dd4ba4c"], ["C#", "Skill", 1, "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"], ["C++", "Skill", 1, "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"], ["Java (computer programming)", "Skill", 1, "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"], ["software and applications development and analysis", "SkillGroup", 2, "http://data.europa.eu/esco/isced-f/0613"], ["software architect", "Occupation", 2, "http://data.europa.eu/esco/occupation/d0aa0792-4345-474b-9365-686cf4869d2e"], ["enterprise architect", "Occupation", 2, "http://data.europa.eu/esco/occupation/2bef94db-0088-4507-982a-2ca717529adb"], ["ICT project manager", "Occupation", 2, "http://data.europa.eu/esco/occupation/8b6388a4-4904-471b-9331-d3b1211f5525"], ["computer programming", "Skill", 2, "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"], ["numerical tool and process control programmer", "Occupation", 2, "http://data.europa.eu/esco/occupation/6e5ceba0-df96-465f-adb4-2e06ae715d43"], ["computer-aided design operator", "Occupation", 2, "http://data.europa.eu/esco/occupation/62979364-6fac-41f2-87ca-202bca19a6ab"], ["computer science lecturer", "Occupation", 2, "http://data.europa.eu/esco/occupation/c3b82711-273d-4fa8-8de7-0ac3d99c16fc"], ["blockchain developer", "Occupation", 2, "http://data.europa.eu/esco/occupation/24135b84-cbdd-4d42-9ed2-02fd982d15b2"], ["3D modeller", "Occupation", 2, "http://data.europa.eu/esco/occupation/bab5fa79-7f96-4e21-87b6-1eba560b8d9a"], ["cyber incident responder", "Occupation", 2, "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4"], ["embedded systems software developer", "Occupation", 2, "http://data.europa.eu/esco/occupation/57af9090-55b4-4911-b2d0-86db01c00b02"], ["cloud software developer", "Occupation", 2, "http://data.europa.eu/esco/occupation/781a6350-e686-45b9-b075-e4c8d5a05ff7"], ["cloud engineer", "Occupation", 2, "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e"], ["embedded system designer", "Occupation", 2, "http://data.europa.eu/esco/occupation/10469d70-78a3-4650-9e29-d04de13c62c1"], ["ICT application configurator", "Occupation", 2, "http://data.europa.eu/esco/occupation/456ed487-02f2-45c9-9213-d0fd8e9a069d"]],edges:[[0, 1, "related", "optional"], [0, 2, "related", "optional"], [0, 3, "related", "optional"], [0, 4, "related", "optional"], [1, 5, "parent", ""], [1, 6, "needed_by", "essential"], [1, 7, "needed_by", "essential"], [1, 8, "needed_by", "optional"], [2, 9, "parent", ""], [2, 10, "needed_by", "essential"], [2, 11, "needed_by", "essential"], [2, 12, "needed_by", "essential"], [3, 13, "needed_by", "optional"], [3, 14, "needed_by", "optional"], [3, 15, "needed_by", "optional"], [3, 16, "needed_by", "optional"], [4, 17, "needed_by", "essential"], [4, 18, "needed_by", "optional"], [4, 19, "needed_by", "optional"], [4, 20, "needed_by", "optional"], [0, 9, "related", "optional"], [0, 16, "needed_by", "optional"], [0, 20, "needed_by", "optional"], [1, 16, "needed_by", "optional"], [2, 5, "parent", ""], [2, 14, "needed_by", "optional"], [2, 19, "needed_by", "optional"], [2, 16, "needed_by", "optional"], [2, 7, "needed_by", "optional"], [2, 20, "needed_by", "optional"], [2, 6, "needed_by", "optional"], [3, 9, "parent", ""], [3, 5, "parent", ""], [3, 12, "needed_by", "essential"], [3, 11, "needed_by", "essential"], [3, 10, "needed_by", "essential"], [3, 19, "needed_by", "optional"], [3, 7, "needed_by", "optional"], [3, 20, "needed_by", "optional"], [3, 6, "needed_by", "optional"], [4, 9, "parent", ""], [4, 5, "parent", ""], [4, 12, "needed_by", "essential"], [4, 11, "needed_by", "essential"], [4, 10, "needed_by", "essential"], [4, 14, "needed_by", "optional"], [4, 13, "needed_by", "optional"], [4, 16, "needed_by", "optional"], [4, 7, "needed_by", "optional"], [4, 6, "needed_by", "optional"]]};
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const root = document.documentElement;
+const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+const mqRM = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => mqRM.matches || $('#rm').checked;
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- theme ---------- */
+$('#theme').addEventListener('change', (e) => { const v = e.target.value; if (v === 'auto') root.removeAttribute('data-theme'); else root.dataset.theme = v; readTokens(); drawThumbs(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readTokens(); drawThumbs(); });
+$('#rm').addEventListener('change', (e) => { root.classList.toggle('rm', e.target.checked); updateSpinBtn(); });
+
+/* ---------- graph data ---------- */
+const KIND = { Occupation: { name: 'Occupations', v: '--k-occupation' }, Skill: { name: 'Skills', v: '--k-skill' }, SkillGroup: { name: 'Skill groups', v: '--k-group', hollow: true } };
+const nodes = MAP.nodes.map(([label, kind, level, cite], i) => ({ i, label, kind, level, cite, deg: 0, nb: new Set() }));
+const edges = MAP.edges.map(([a, b, rel, str]) => { nodes[a].deg++; nodes[b].deg++; nodes[a].nb.add(b); nodes[b].nb.add(a); return { a, b, rel, str }; });
+const R1 = 100, R2 = 215, TAU = Math.PI * 2;
+// Layout: start at the centre, ring 1 and ring 2 around it; ring-2 nodes sit near the ring-1 nodes they link to.
+const l1 = nodes.filter(n => n.level === 1), l2 = nodes.filter(n => n.level === 2);
+l1.forEach((n, k) => { n.az = k / l1.length * TAU + .35; n.tx = R1 * Math.sin(n.az); n.tz = R1 * Math.cos(n.az); n.ty = (k % 2 ? 1 : -1) * 22; });
+nodes[0].tx = nodes[0].ty = nodes[0].tz = 0;
+l2.forEach(n => { let sx = 0, sy = 0; n.nb.forEach(j => { if (nodes[j].level === 1) { sx += Math.sin(nodes[j].az); sy += Math.cos(nodes[j].az); } }); n.want = Math.atan2(sx, sy); });
+l2.sort((a, b) => a.want - b.want).forEach((n, k) => { n.az = l2[0].want + k / l2.length * TAU; n.tx = R2 * Math.sin(n.az); n.tz = R2 * Math.cos(n.az); n.ty = [0, -58, 34, -20, 62, -42][k % 6]; });
+nodes.forEach(n => { n.x = n.y = n.z = 0; n.r = 2.6 + 1.9 * Math.sqrt(n.deg); });
+
+let T = {};
+function readTokens() { T = { paper: css('--paper'), sheet: css('--sheet'), ink: css('--ink'), ink2: css('--ink-2'), rule: css('--rule'), Occupation: css('--k-occupation'), Skill: css('--k-skill'), SkillGroup: css('--k-group'), sans: css('--sans') }; }
+readTokens();
+
+/* ---------- 3D view ---------- */
+const cv = $('#g'), ctx = cv.getContext('2d'), stage = $('#stage');
+const cam = { yaw: .6, pitch: -.42, zoom: 1, fx: 0, fy: 0, fz: 0 };
+const goal = { yaw: .6, pitch: -.42, zoom: 1, fx: 0, fy: 0, fz: 0 };
+const hidden = new Set();
+let W = 0, H = 0, dpr = 1, selected = null, focusMode = true, hover = null, spinning = true, idleUntil = 0, born = performance.now(), last = born;
+let drag = null, proj = [];
+function resize() { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; }
+new ResizeObserver(resize).observe(stage);
+
+function project(x, y, z, c, w, h, base) {
+  x -= c.fx; y -= c.fy; z -= c.fz;
+  const cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+  const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+  const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+  const D = 760, s = D / (D + z2) * base * c.zoom;
+  return { sx: w / 2 + x1 * s, sy: h / 2 + y2 * s, s, z: z2 };
+}
+const visible = (n) => !hidden.has(n.kind);
+const inFocus = (n) => !selected || !focusMode || n === selected || selected.nb.has(n.i);
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+function frame(now) {
+  const dt = Math.min(64, now - last); last = now;
+  // assemble: nodes travel out from the start node to their ring (the one unprompted motion)
+  const t = reduced() ? 1 : (now - born) / 900;
+  nodes.forEach(n => { const k = ease(Math.max(0, Math.min(1, (t - (n.level - 1) * .14) / .72))); n.x = n.tx * k; n.y = n.ty * k; n.z = n.tz * k; });
+  if (spinning && !reduced() && !drag && now > idleUntil) goal.yaw += dt * TAU / 100000;
+  const a = reduced() ? 1 : 1 - Math.exp(-dt / 140);
+  for (const k in cam) cam[k] += (goal[k] - cam[k]) * a;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+function alphaFor(z) { return Math.max(.38, Math.min(1, 1 - z / 520)); }
+function draw() {
+  if (W < 40 || H < 120) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const panel = $('#details').classList.contains('open') ? parseFloat(getComputedStyle(stage).getPropertyValue('--panel-w')) : 0;
+  const w = W - panel, h = H + 70, base = Math.min(w, H - 130) / (R2 * 2.2); // h: centre sits below the title
+  // rings: one step, two steps
+  ctx.lineWidth = 1;
+  for (const R of [R1, R2]) {
+    ctx.beginPath();
+    for (let k = 0; k <= 96; k++) { const th = k / 96 * TAU, p = project(R * Math.sin(th), 0, R * Math.cos(th), cam, w, h, base); k ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy); }
+    ctx.strokeStyle = T.rule; ctx.globalAlpha = .9; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  proj = nodes.map(n => ({ n, ...project(n.x, n.y, n.z, cam, w, h, base) }));
+  // edges
+  for (const e of edges) {
+    const A = proj[e.a], B = proj[e.b];
+    if (!visible(A.n) || !visible(B.n)) continue;
+    const on = selected && (e.a === selected.i || e.b === selected.i);
+    let al = e.rel === 'needed_by' ? (e.str === 'essential' ? .55 : .22) : .38;
+    al *= alphaFor((A.z + B.z) / 2);
+    if (selected && focusMode) al = on ? .85 : .05;
+    else if (selected && on) al = .8;
+    ctx.globalAlpha = al;
+    ctx.strokeStyle = e.rel === 'related' ? T.Skill : T.ink2;
+    ctx.lineWidth = on ? 1.4 : (e.str === 'essential' ? 1.2 : 1);
+    ctx.setLineDash(e.rel === 'parent' ? [2, 3] : []);
+    ctx.beginPath(); ctx.moveTo(A.sx, A.sy); ctx.lineTo(B.sx, B.sy); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // nodes, far first
+  const order = proj.filter(p => visible(p.n)).sort((p, q) => q.z - p.z);
+  for (const p of order) {
+    const n = p.n, r = Math.max(1.5, n.r * p.s * .95);
+    ctx.globalAlpha = inFocus(n) ? alphaFor(p.z) : .1;
+    ctx.beginPath(); ctx.arc(p.sx, p.sy, r, 0, TAU);
+    if (KIND[n.kind].hollow) { ctx.fillStyle = T.sheet; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = T[n.kind]; ctx.stroke(); }
+    else { ctx.fillStyle = T[n.kind]; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = T.sheet; ctx.stroke(); }
+    if (n.level === 0 || n === selected || n === hover) {
+      ctx.globalAlpha = 1; ctx.lineWidth = 1.5; ctx.strokeStyle = T.ink;
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, r + 3.5, 0, TAU); ctx.stroke();
+      if (n === selected) { ctx.globalAlpha = .3; ctx.beginPath(); ctx.arc(p.sx, p.sy, r + 8, 0, TAU); ctx.stroke(); }
+    }
+    p.r = r;
+  }
+  // labels with a paper halo, greedy by priority so they never collide
+  const cands = order.filter(p => p.n === selected || p.n === hover || p.n.level <= 1 || (selected && focusMode && selected.nb.has(p.n.i)) || (!selected && p.n.deg >= 5))
+    .sort((p, q) => prio(q.n) - prio(p.n));
+  const boxes = [];
+  ctx.textBaseline = 'middle';
+  for (const p of cands) {
+    const big = p.n === selected || p.n.level === 0;
+    ctx.font = `${big ? 600 : 400} ${big ? 13.5 : 12.5}px ${T.sans}`;
+    const tw = ctx.measureText(p.n.label).width, x = p.sx + p.r + 6, y = p.sy;
+    const b = [x - 2, y - 9, x + tw + 2, y + 9];
+    if (p.n !== selected && p.n !== hover && boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+    boxes.push(b);
+    ctx.globalAlpha = inFocus(p.n) ? 1 : .25;
+    ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = T.sheet; ctx.strokeText(p.n.label, x, y);
+    ctx.fillStyle = T.ink; ctx.fillText(p.n.label, x, y);
+  }
+  ctx.globalAlpha = 1;
+}
+function prio(n) { return n === selected ? 9 : n === hover ? 8 : n.level === 0 ? 7 : (selected && selected.nb.has(n.i)) ? 4 + n.deg / 100 : 3 - n.level + n.deg / 100; }
+
+function hit(x, y) { let best = null, bd = 1e9; for (const p of proj) { if (!visible(p.n) || !inFocus(p.n)) continue; const d = Math.hypot(p.sx - x, p.sy - y); if (d < p.r + 6 && d < bd) { bd = d; best = p.n; } } return best; }
+cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0, yaw: goal.yaw, pitch: goal.pitch }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', (e) => {
+  const r = cv.getBoundingClientRect();
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+    if (drag.moved > 3) { cv.classList.add('dragging'); goal.yaw = drag.yaw + dx * .008; goal.pitch = Math.max(-1.25, Math.min(.25, drag.pitch - dy * .006)); if (reduced()) Object.assign(cam, { yaw: goal.yaw, pitch: goal.pitch }); }
+    return;
+  }
+  const h = hit(e.clientX - r.left, e.clientY - r.top);
+  if (h !== hover) { hover = h; cv.classList.toggle('over', !!h); }
+  idleUntil = performance.now() + 6000;
+});
+cv.addEventListener('pointerup', (e) => {
+  cv.classList.remove('dragging');
+  const r = cv.getBoundingClientRect();
+  if (drag && drag.moved <= 3) { const h = hit(e.clientX - r.left, e.clientY - r.top); h ? select(h) : (selected && focusMode && select(null)); }
+  drag = null; idleUntil = performance.now() + 6000;
+});
+cv.addEventListener('pointerleave', () => { hover = null; cv.classList.remove('over'); });
+cv.addEventListener('wheel', (e) => { e.preventDefault(); goal.zoom = Math.max(.5, Math.min(3, goal.zoom * Math.exp(-e.deltaY * .0015))); idleUntil = performance.now() + 6000; }, { passive: false });
+$('#bIn').onclick = () => goal.zoom = Math.min(3, goal.zoom * 1.25);
+$('#bOut').onclick = () => goal.zoom = Math.max(.5, goal.zoom / 1.25);
+$('#bReset').onclick = () => { select(null); Object.assign(goal, { yaw: .6, pitch: -.42, zoom: 1, fx: 0, fy: 0, fz: 0 }); };
+function updateSpinBtn() { const b = $('#bSpin'), on = spinning && !reduced(); b.innerHTML = `<svg class="i"><use href="#i-${on ? 'pause' : 'play'}"/></svg><span class="vh">${on ? 'Pause' : 'Resume'} turning</span>`; b.title = on ? 'Pause turning' : (reduced() ? 'Turning is off (reduced motion)' : 'Resume turning'); b.disabled = reduced(); }
+$('#bSpin').onclick = () => { spinning = !spinning; updateSpinBtn(); };
+updateSpinBtn();
+
+/* selection, focus, details */
+const REL = (n, e) => {
+  const out = e.a === n.i, other = nodes[out ? e.b : e.a];
+  if (e.rel === 'needed_by') return [out ? `Needed by, ${e.str}` : `Needs, ${e.str}`, other];
+  if (e.rel === 'parent') return [out ? 'Broader' : 'Narrower', other];
+  return ['Related skills', other];
+};
+function select(n) {
+  selected = n; hover = null;
+  const d = $('#details');
+  $('#hint').style.opacity = 0;
+  if (!n) { d.classList.remove('open'); stage.classList.remove('panel-open'); $('#focusbar').classList.remove('on'); Object.assign(goal, { fx: 0, fy: 0, fz: 0, zoom: 1 }); syncList(); return; }
+  Object.assign(goal, focusMode ? { fx: n.tx * .7, fy: n.ty * .7, fz: n.tz * .7, zoom: 1.02 } : { fx: 0, fy: 0, fz: 0, zoom: 1 });
+  const groups = {};
+  edges.filter(e => e.a === n.i || e.b === n.i).forEach(e => { const [g, o] = REL(n, e); (groups[g] = groups[g] || []).push(o); });
+  $('#dKind').textContent = `${n.kind === 'SkillGroup' ? 'Skill group' : n.kind} in ESCO`;
+  $('#dBody').innerHTML = `<h3>${n.label}</h3><p class="count tnum">${n.deg} of ${edges.length} links</p>
+    <div class="acts"><button class="primary" data-a="expand">Expand from here</button><button data-a="path">Path from here</button><button data-a="ask">Ask about this</button></div>
+    ${Object.entries(groups).map(([g, list]) => `<div class="rel"><h4>${g} <span class="tnum">(${list.length})</span></h4><ul>${list.map(o => `<li><button data-go="${o.i}"><span class="dot${KIND[o.kind].hollow ? ' hollow' : ''}" style="background:var(${KIND[o.kind].v})"></span>${o.label}</button></li>`).join('')}</ul></div>`).join('')}
+    <span class="cite">Source: <a href="${n.cite}" target="_blank" rel="noopener">${n.cite.replace('http://', '')}</a></span>`;
+  d.classList.add('open'); stage.classList.add('panel-open');
+  $('#focusbar').classList.add('on');
+  $('#focusText').innerHTML = `<b>${n.label}</b> <span class="tnum" style="color:var(--ink-2)">${n.deg} of ${edges.length} links</span>`;
+  $('#live').textContent = `${n.label}, ${n.kind}, ${n.deg} links`;
+  syncList();
+}
+$('#dBody').addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]'); if (go) return select(nodes[+go.dataset.go]);
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  if (a.dataset.a === 'expand') toast('In the app: adds one more step from here. Nodes already on screen stay where they are.');
+  if (a.dataset.a === 'path') toast('In the app: starts a path question from this node.');
+  if (a.dataset.a === 'ask') { $('#msg').value = `Tell me about ${selected.label} (ESCO)`; $('#app').classList.add('chat-open'); $('#msg').focus(); }
+});
+$('#dClose').onclick = () => select(null);
+$('#fFocus').onclick = () => { focusMode = true; $('#fFocus').setAttribute('aria-pressed', 'true'); $('#fWhole').setAttribute('aria-pressed', 'false'); if (selected) select(selected); };
+$('#fWhole').onclick = () => { focusMode = false; $('#fWhole').setAttribute('aria-pressed', 'true'); $('#fFocus').setAttribute('aria-pressed', 'false'); if (selected) select(selected); };
+
+/* legend */
+function renderLegend() {
+  const counts = {}; nodes.forEach(n => counts[n.kind] = (counts[n.kind] || 0) + 1);
+  $('#legend').innerHTML = Object.entries(KIND).map(([k, v]) => `<button class="kind" aria-pressed="${!hidden.has(k)}" data-k="${k}"><span class="dot${v.hollow ? ' hollow' : ''}" style="background:var(${v.v})"></span><span class="nm">${v.name}</span><span class="ct tnum">${counts[k] || 0}</span></button>`).join('')
+    + `<p>Bigger nodes have more links. Each ring is one step from the start. Sample data from map.json.</p>`;
+}
+$('#legend').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); if (selected && hidden.has(selected.kind)) select(null); renderLegend(); });
+renderLegend();
+
+/* keyboard: nodes list (the accessible view of the 3D map) */
+const ringName = ['Start', 'One step away', 'Two steps away'];
+let active = 0;
+const listOrder = [...nodes].sort((a, b) => a.level - b.level || b.deg - a.deg);
+function renderList() {
+  let html = '', lv = -1;
+  listOrder.forEach((n, k) => {
+    if (n.level !== lv) { lv = n.level; html += `<li class="grp" role="presentation">${ringName[lv]}</li>`; }
+    html += `<li role="option" id="opt${n.i}" data-k="${k}" aria-selected="${n === selected}" class="${k === active ? 'active' : ''}"><span class="dot${KIND[n.kind].hollow ? ' hollow' : ''}" style="background:var(${KIND[n.kind].v})"></span>${n.label}</li>`;
+  });
+  $('#nl').innerHTML = html; $('#nl').setAttribute('aria-activedescendant', 'opt' + listOrder[active].i);
+}
+function syncList() { if (!$('#nodesList').hidden) renderList(); }
+$('#bList').onclick = () => { const l = $('#nodesList'); l.hidden = !l.hidden; $('#bList').setAttribute('aria-pressed', String(!l.hidden)); $('#legend').hidden = !l.hidden; if (!l.hidden) { renderList(); $('#nl').focus(); } };
+$('#nlClose').onclick = () => $('#bList').click();
+$('#nl').addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) { active = +o.dataset.k; select(listOrder[active]); } });
+$('#nl').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + listOrder.length) % listOrder.length; renderList(); $('#opt' + listOrder[active].i).scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(listOrder[active]); }
+  else if (e.key === 'Escape') { select(null); }
+});
+
+/* thumbnails in chat */
+function drawThumbs() {
+  const c = $('#thumb'), x = c.getContext('2d'); x.clearRect(0, 0, 96, 96);
+  const cc = { yaw: .6, pitch: -.42, zoom: 1, fx: 0, fy: 0, fz: 0 };
+  const P = nodes.map(n => project(n.tx, n.ty, n.tz, cc, 96, 96, 96 / (R2 * 2.4)));
+  x.strokeStyle = T.ink2; x.globalAlpha = .35; x.lineWidth = .8;
+  edges.forEach(e => { x.beginPath(); x.moveTo(P[e.a].sx, P[e.a].sy); x.lineTo(P[e.b].sx, P[e.b].sy); x.stroke(); });
+  x.globalAlpha = 1;
+  nodes.forEach((n, k) => { x.beginPath(); x.arc(P[k].sx, P[k].sy, 1.4 + n.deg * .18, 0, TAU); x.fillStyle = T[n.kind]; x.fill(); });
+  const c2 = $('#thumb2'), y = c2.getContext('2d'); y.clearRect(0, 0, 96, 96);
+  const cols = [[48], [28, 48, 68], [28, 48, 68], [38, 58], [48]];
+  y.lineWidth = 1; y.strokeStyle = T.ink2; y.setLineDash([3, 3]);
+  for (let i = 0; i < 4; i++) cols[i].forEach(a => cols[i + 1].forEach(b => { y.beginPath(); y.moveTo(12 + i * 18, a); y.bezierCurveTo(21 + i * 18, a, 21 + i * 18, b, 30 + i * 18, b); y.stroke(); }));
+  y.setLineDash([]);
+  cols.forEach((col, i) => col.forEach(v => { y.beginPath(); y.arc(12 + i * 18, v, i === 0 || i === 4 ? 4 : 3, 0, TAU); y.fillStyle = i === 0 || i === 4 ? T.ink : T.Skill; y.fill(); }));
+}
+drawThumbs();
+requestAnimationFrame(frame);
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function showTab(id) {
+  tabs.forEach(t => { const on = t.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+  closeMenu(); closeEditor();
+  if (id === 't-path') requestAnimationFrame(drawWires);
+  if (id === 't-map') { born = reduced() ? 0 : performance.now(); }
+}
+tabs.forEach((t, k) => { t.onclick = () => showTab(t.id); t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); showTab(n.id); } }; });
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { showTab(b.dataset.open === 'map' ? 't-map' : 't-path'); $('#app').classList.remove('chat-open'); });
+$('#chatOpen').onclick = () => $('#app').classList.add('chat-open');
+$('#chatClose').onclick = () => $('#app').classList.remove('chat-open');
+
+/* ---------- flow wires ---------- */
+function drawWires() {
+  const f = $('#flow'), svg = $('#wires'), fr = f.getBoundingClientRect();
+  const cols = [...f.querySelectorAll('.col')].map(c => [...c.querySelectorAll('.fnode')].map(b => b.getBoundingClientRect()));
+  let d = '';
+  for (let i = 0; i < cols.length - 1; i++) for (const a of cols[i]) for (const b of cols[i + 1]) {
+    const x1 = a.right - fr.left, y1 = a.top + a.height / 2 - fr.top, x2 = b.left - fr.left, y2 = b.top + b.height / 2 - fr.top, m = (x1 + x2) / 2;
+    d += `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
+  }
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="var(--ink-2)" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+}
+new ResizeObserver(() => { if (!$('#p-path').hidden) drawWires(); }).observe($('#flow'));
+$('#flow').addEventListener('click', (e) => { if (e.target.closest('.more')) toast('In the app: the column opens in place to show the rest.'); });
+
+/* ---------- workbench ---------- */
+const V = { accepted: 'Accepted', review: 'Needs review', partial: 'Partial', gap: 'Gap', you: 'Changed by you' };
+const mark = (v) => ({
+  accepted: '<svg class="vm" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="var(--v-accepted)"/></svg>',
+  review: '<svg class="vm" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" fill="none" stroke="var(--v-review)" stroke-width="1.8"/></svg>',
+  partial: '<svg class="vm" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" fill="none" stroke="var(--v-partial)" stroke-width="1.6"/><path d="M6 1.8a4.2 4.2 0 0 1 0 8.4z" fill="var(--v-partial)"/></svg>',
+  gap: '<svg class="vm" viewBox="0 0 12 12"><path d="M2.5 6h7" stroke="var(--v-gap)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  you: '<svg class="vm" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="var(--ink)"/></svg>',
+})[v];
+const C = (verdict, tag, alts = [], covers = '') => ({ verdict, tag, alts, covers });
+const rows = [
+  { id: '1.1', text: 'Design and normalise relational database schemas', esco: C('accepted', 'design database scheme'), onet: C('review', 'Develop database parameters or specifications', ['Design databases', 'Create data models']) },
+  { id: '1.2', text: 'Write object-oriented programs in Java', esco: C('accepted', 'Java (computer programming)'), onet: C('accepted', 'Write computer programs') },
+  { id: '1.3', text: 'Model business processes with UML diagrams', esco: C('review', 'object-oriented modelling', ['business process modelling', 'Unified Modelling Language', 'create software design']), onet: C('accepted', 'Develop models of information or communications systems') },
+  { id: '1.4', text: 'Apply version control in team software projects', esco: C('review', 'tools for software configuration management', ['use version control', 'Git']), onet: C('accepted', 'Collaborate with others to resolve information technology issues') },
+  { id: '2.1', text: 'Test software with unit and integration tests', esco: C('accepted', 'execute software tests'), onet: C('accepted', 'Test software performance') },
+  { id: '2.2', text: 'Deploy applications to a cloud platform and monitor them', esco: C('partial', 'cloud technologies', ['manage cloud data and storage'], 'deploy to cloud; not monitoring'), onet: C('accepted', 'Install computer software') },
+  { id: '2.3', text: 'Communicate technical decisions to non-technical stakeholders', esco: C('partial', 'communicate with customers', ['present reports', 'liaise with managers'], 'communicating; not the technical part'), onet: C('review', 'Explain technical details of products or services', ['Communicate project information to others']) },
+  { id: '2.4', text: 'Secure web applications against common attacks', esco: C('review', 'web application security threats', ['ICT security legislation', 'perform ICT security testing']), onet: C('accepted', 'Implement security measures for computer or information systems') },
+  { id: '3.1', text: 'Evaluate the ethical impact of automated decision systems', esco: C('gap', ''), onet: C('review', 'Evaluate data quality', ['Assess risks to business operations']) },
+  { id: '3.2', text: 'Analyse data with SQL queries', esco: C('accepted', 'SQL'), onet: C('accepted', 'Analyze data to identify trends or relationships among variables') },
+  { id: '3.3', text: 'Plan a software project with agile methods', esco: C('accepted', 'agile project management'), onet: C('accepted', 'Manage information technology projects or system activities') },
+  { id: '3.4', text: 'Reflect on personal learning in a portfolio', esco: C('gap', ''), onet: C('gap', '') },
+];
+const MYTAGS = ['use version control', 'Git', 'Unified Modelling Language', 'ICT security testing', 'ethics', 'information ethics', 'apply ICT ethics', 'portfolio', 'create a portfolio', 'monitor system performance'];
+let filter = 'all', query = '', staged = [], saving = false, cur = null;
+const sname = { esco: 'ESCO', onet: 'O*NET' };
+const shown = (c) => c.staged || c;
+function counts() { const k = { all: 0, review: 0, partial: 0, gap: 0, you: 0 }; rows.forEach(r => ['esco', 'onet'].forEach(s => { k.all++; const v = shown(r[s]).verdict; if (k[v] !== undefined) k[v]++; })); return k; }
+function renderWB() {
+  const k = counts();
+  $('#wbMeta').textContent = `${rows.length} sample rows tagged against ESCO and O*NET. ${k.review} need review, ${k.partial} partial, ${k.gap} gaps.`;
+  $('#vf').innerHTML = [['all', 'All'], ['review', 'Needs review'], ['partial', 'Partial'], ['gap', 'Gap'], ['you', 'Changed by you']]
+    .map(([v, l]) => `<button aria-pressed="${filter === v}" data-f="${v}">${l} <span class="ct tnum">${v === 'all' ? rows.length : k[v]}</span></button>`).join('');
+  const q = query.toLowerCase();
+  const list = rows.filter(r => (filter === 'all' || ['esco', 'onet'].some(s => shown(r[s]).verdict === filter)) && (!q || (r.text + shown(r.esco).tag + shown(r.onet).tag).toLowerCase().includes(q)));
+  $('#tb').innerHTML = list.map(r => `<tr data-r="${r.id}"><td class="rid tnum">${r.id}</td><td class="txt">${r.text}</td>${['esco', 'onet'].map(s => cellHTML(r, s)).join('')}</tr>`).join('')
+    || `<tr><td colspan="4" style="padding:24px 12px;color:var(--ink-2)">No rows match. Clear the search or pick another filter.</td></tr>`;
+  $('#bulk').hidden = filter !== 'review';
+  const n = staged.length;
+  $('#foot').hidden = !n && !saving;
+  $('#footText').textContent = saving ? 'Saving decisions and updating your files' : `${n} unsaved decision${n === 1 ? '' : 's'}`;
+  $('#save').disabled = saving; $('#undo').disabled = saving;
+}
+function cellHTML(r, s) {
+  const c = r[s], v = shown(c), st = c.staged ? 'Unsaved: ' + c.staged.note : v.verdict === 'you' ? v.note : V[v.verdict] + (v.covers ? `: covers ${v.covers}` : '') + (v.alts && v.alts.length && v.verdict === 'review' ? `, ${v.alts.length} alternatives` : '');
+  return `<td><button class="cell${c.staged ? ' staged' : ''}" data-c="${r.id}|${s}" aria-label="${sname[s]} tag for row ${r.id}: ${v.tag || 'no tag'}, ${st}. Change">${mark(c.staged ? 'you' : v.verdict)}<span><span class="lab">${v.tag || '<span style="color:var(--ink-2)">No tag</span>'}</span><span class="st">${st}</span></span></button></td>`;
+}
+const find = (key) => { const [id, s] = key.split('|'); return { r: rows.find(x => x.id === id), s }; };
+function stageEdit(key, next) { const { r, s } = find(key); staged.push({ key, prev: r[s].staged }); r[s].staged = next; closeEditor(); renderWB(); const b = document.querySelector(`[data-c="${key}"]`); if (b) { b.classList.add('flash'); b.focus(); } }
+function openEditor(btn) {
+  const key = btn.dataset.c, { r, s } = find(key), c = r[s], v = shown(c), ed = $('#editor');
+  cur = key;
+  const alts = (c.alts || []).map((a, i) => `<button class="opt" data-do="alt" data-v="${a}">${mark('accepted')}<span>${a}</span><small>alternative ${i + 2}</small></button>`).join('');
+  ed.innerHTML = `<p class="ctx">${sname[s]}, row ${r.id}</p><p class="q">${r.text}</p>
+    ${c.tag ? `<button class="opt" data-do="accept">${mark('accepted')}<span>Accept <b>${c.tag}</b></span><small>proposed</small></button>` : `<button class="opt" data-do="accept">${mark('gap')}<span>Accept that nothing fits</span><small>proposed</small></button>`}
+    ${alts}${c.tag ? `<button class="opt" data-do="gap">${mark('gap')}<span>Mark as gap</span></button>` : ''}
+    <hr><label class="mytag"><svg class="i"><use href="#i-search"/></svg><span class="vh">Use my tag: search ${sname[s]}</span><input id="mt" placeholder="Use my tag: search ${sname[s]}"></label><div id="mtr"></div>
+    <hr><button class="opt" disabled>${mark('review')}<span>Search again with a hint</span></button><p class="why">Needs the model. This server has not allowed model runs.</p>`;
+  btn.scrollIntoView({ block: 'nearest' });
+  ed.hidden = false;
+  const wb = $('.wb').getBoundingClientRect(), b = btn.getBoundingClientRect();
+  let top = b.bottom - wb.top + 4; const left = Math.min(b.left - wb.left, wb.width - ed.offsetWidth - 12);
+  if (top + ed.offsetHeight > wb.height - 8) top = Math.max(8, b.top - wb.top - ed.offsetHeight - 4);
+  top = Math.max(8, Math.min(top, wb.height - ed.offsetHeight - 8));
+  ed.style.top = top + 'px'; ed.style.left = Math.max(12, left) + 'px';
+  ed.querySelector('.opt').focus();
+}
+function closeEditor() { $('#editor').hidden = true; if (cur) { const b = document.querySelector(`[data-c="${cur}"]`); cur = null; b && b.focus(); } }
+$('#tb').addEventListener('click', (e) => { const b = e.target.closest('.cell'); if (b) openEditor(b); });
+$('#editor').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-do]'); if (!o) return; const { r, s } = find(cur), c = r[s];
+  if (o.dataset.do === 'accept') stageEdit(cur, { verdict: 'you', tag: c.tag, note: c.tag ? 'Accepted by you' : 'Gap, confirmed by you', alts: [] });
+  if (o.dataset.do === 'alt') stageEdit(cur, { verdict: 'you', tag: o.dataset.v, note: 'Changed by you', alts: [] });
+  if (o.dataset.do === 'gap') stageEdit(cur, { verdict: 'you', tag: '', note: 'Gap, marked by you', alts: [] });
+  if (o.dataset.do === 'mine') stageEdit(cur, { verdict: 'you', tag: o.dataset.v, note: 'Your tag', alts: [] });
+});
+$('#editor').addEventListener('input', (e) => {
+  if (e.target.id !== 'mt') return; const q = e.target.value.trim().toLowerCase();
+  $('#mtr').innerHTML = q ? (MYTAGS.filter(t => t.toLowerCase().includes(q)).slice(0, 4).map(t => `<button class="opt" data-do="mine" data-v="${t}">${mark('accepted')}<span>${t}</span><small>ESCO skill</small></button>`).join('') || '<p class="why" style="margin-left:8px">No match in this sample list.</p>') : '';
+});
+$('#editor').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEditor(); });
+document.addEventListener('pointerdown', (e) => { if (!$('#editor').hidden && !e.target.closest('#editor, .cell')) closeEditor(); if (!$('#menu').hidden && !e.target.closest('#menu, #exportBtn')) closeMenu(); });
+$('#vf').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderWB(); } });
+$('#q').addEventListener('input', (e) => { query = e.target.value; renderWB(); });
+function undo() { const u = staged.pop(); if (!u) return; const { r, s } = find(u.key); r[s].staged = u.prev; renderWB(); toast('Undone'); }
+$('#undo').onclick = undo;
+$('#bulk').onclick = () => {
+  const b = $('#bulk'), todo = [];
+  rows.forEach(r => ['esco', 'onet'].forEach(s => { if (shown(r[s]).verdict === 'review' && (!query || r.text.toLowerCase().includes(query.toLowerCase()))) todo.push(r.id + '|' + s); }));
+  if (b.dataset.confirm) { delete b.dataset.confirm; todo.forEach(k => { const { r, s } = find(k); staged.push({ key: k, prev: r[s].staged }); r[s].staged = { verdict: 'you', tag: r[s].tag, note: 'Accepted by you', alts: [] }; }); b.textContent = 'Accept all shown'; renderWB(); return; }
+  b.dataset.confirm = 1; b.textContent = `Accept ${todo.length} proposed tags? Click again`; setTimeout(() => { if (b.dataset.confirm) { delete b.dataset.confirm; b.textContent = 'Accept all shown'; } }, 4000);
+};
+$('#save').onclick = () => {
+  const n = staged.length; saving = true; renderWB();
+  setTimeout(() => { rows.forEach(r => ['esco', 'onet'].forEach(s => { if (r[s].staged) { Object.assign(r[s], r[s].staged); delete r[s].staged; } })); staged = []; saving = false; filesFresh = false; renderWB(); toast(`Saved ${n} decision${n === 1 ? '' : 's'}. Updating your files.`); setTimeout(() => { filesFresh = true; toast('Your files are up to date.'); }, 1800); }, 700);
+};
+$('#tblWrap').addEventListener('keydown', (e) => {
+  if (e.target.closest('input')) return;
+  const cells = [...document.querySelectorAll('#tb .cell')], i = cells.indexOf(document.activeElement);
+  if (e.key === 'j' || e.key === 'k') { e.preventDefault(); const n = cells[Math.max(0, Math.min(cells.length - 1, (i < 0 ? 0 : i + (e.key === 'j' ? 2 : -2))))]; n && n.focus(); }
+  if (e.key === 'u') undo();
+  if (i >= 0 && (e.key === 'a' || e.key === 'g')) { const key = cells[i].dataset.c, { r, s } = find(key), c = r[s]; if (c.verdict === 'you' && !c.staged) return; stageEdit(key, e.key === 'a' ? { verdict: 'you', tag: c.tag, note: c.tag ? 'Accepted by you' : 'Gap, confirmed by you', alts: [] } : { verdict: 'you', tag: '', note: 'Gap, marked by you', alts: [] }); }
+});
+renderWB();
+
+/* ---------- export menu ---------- */
+let filesFresh = true;
+function menuHTML() {
+  const t = tabs.find(x => x.getAttribute('aria-selected') === 'true').id;
+  if (t === 't-map') return `<h5>Map: use object-oriented programming</h5>
+    <button role="menuitem" data-f="map.png">Image (PNG)<small>This view as you see it, with title and sources</small></button>
+    <button role="menuitem" data-f="map.csv">Links as CSV<small>One row per link: from, relation, strength, to, source. Opens in Excel</small></button>
+    <button role="menuitem" data-f="map.json">Data (JSON)<small>The exact answer from Talent Angels</small></button>`;
+  if (t === 't-path') return `<h5>Path: web developer to software developer</h5>
+    <button role="menuitem" data-f="path.md">Checklist (Markdown)<small>Steps as a list you can tick off; pastes into docs</small></button>
+    <button role="menuitem" data-f="path.svg">Picture (SVG or PNG)<small>The flow, for slides</small></button>
+    <button role="menuitem" data-f="path.csv">Steps as CSV<small>Step, skill, id, and whether ESCO states the order</small></button>
+    <button role="menuitem" data-f="path.json">Data (JSON)</button>`;
+  const stale = !filesFresh || staged.length ? `<small class="warn">${staged.length ? 'Save your decisions first to include them' : 'Updating with your saved decisions'}</small>` : '';
+  return `<h5>Tagging: curriculum.xlsx</h5>
+    <button role="menuitem" data-f="curriculum.xlsx">Your file, unchanged<small>Exactly what you uploaded</small></button>
+    <button role="menuitem" data-f="curriculum-tagged.xlsx">Your file with tag columns<small>Tag, tag id and status per taxonomy added to the right. Your edits say "by you".</small><small class="warn">Your file has 1 chart. It is not copied into this version; the unchanged file keeps it.</small>${stale}</button>
+    <button role="menuitem" data-f="curriculum-review.xlsx">Review workbook<small>Summary, review, document and gaps sheets</small>${stale}</button>
+    <button role="menuitem" data-f="curriculum-gaps.csv">Gaps (CSV)<small>Rows no taxonomy covers yet</small></button>
+    <button role="menuitem" data-f="curriculum-table.csv">This table as CSV<small>Only the rows shown by your filter</small></button>`;
+}
+function openMenu() { const m = $('#menu'), b = $('#exportBtn'); m.innerHTML = menuHTML(); m.hidden = false; b.setAttribute('aria-expanded', 'true'); const r = b.getBoundingClientRect(), a = $('#app').getBoundingClientRect(); m.style.top = (r.bottom - a.top + 6) + 'px'; m.style.left = Math.max(12, r.right - a.left - m.offsetWidth) + 'px'; m.querySelector('button').focus(); }
+function closeMenu() { const m = $('#menu'); if (m.hidden) return; m.hidden = true; $('#exportBtn').setAttribute('aria-expanded', 'false'); }
+$('#exportBtn').onclick = () => $('#menu').hidden ? openMenu() : closeMenu();
+$('#menu').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; closeMenu(); toast(`Mockup: would download ${b.dataset.f}`); });
+$('#menu').addEventListener('keydown', (e) => {
+  const items = [...$('#menu').querySelectorAll('button')], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+  if (e.key === 'Escape') { closeMenu(); $('#exportBtn').focus(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#app').classList.contains('chat-open')) $('#app').classList.remove('chat-open'); });
+})();
+</script>
+</body>
+</html>
