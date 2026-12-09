@@ -41,13 +41,27 @@ Each profile has its own chats, memory and uploads. There is no password.
 | `/map use object-oriented programming` | A 3D map; **Scope** changes depth and breadth |
 | `what comes before use object-oriented programming` | The earlier steps |
 | `path from web developer to software developer` | Gap, routes and learning order |
-| `connect these: SQL, Python, statistics` | How a list connects (three items or more) |
-| Paperclip, then a `.txt` or one-column `.csv` list (up to 100 lines) | A choice: **Map how these connect** or **Tag against taxonomies** |
-| Paperclip, then an `.xlsx` table | Tagging, an editable table, downloads (no mapping choice yet) |
+| `what connects SQL and Python?` or `connect these: SQL, Python, statistics` | How a list connects |
+| `hi`, `what can you do?` | An instant answer, no model |
+| **Try this: attach a sample list of needs** (start screen), then **Check our assumptions** | Unexpected connections, your assumptions checked, gaps, possible groupings, graph, Excel |
+| Paperclip, then any list or table | The file waits in a chip until you click or type what to do (`map these`, `tag these`, `check our assumptions`) |
 
-Known limit: a `.csv` with several columns or a `.json` list may fail with "no reader for input…".
+## Attaching a file
 
-A sample file to upload: `docs/plans/samples/sample-curriculum.xlsx`.
+| File | Treated as |
+|---|---|
+| `.txt`, one-column `.csv` / `.xlsx` | A list (up to 100 items) |
+| `.csv` / `.xlsx` with an `item` column (optional `kind`, `related_to`) | A list; `related_to` (`;` separated) is what you assume belongs together |
+| `.json` array of strings or `{"item": …}` objects | A list |
+| A table with a `description` / `text` column, or a graph `.json` | A table for tagging |
+
+Samples: `docs/plans/samples/market-needs-uca.csv` (assumptions to check) and
+`docs/plans/samples/sample-curriculum.xlsx` (tagging).
+
+## Before a demo
+
+Run the market-needs sample once. The first run after starting takes about 40 s (graph caches
+warm up), and Excel export runs the list again, so it takes about as long.
 
 ## Delete a chat or your memory
 
